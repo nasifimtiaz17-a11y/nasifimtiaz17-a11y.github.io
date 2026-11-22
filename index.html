@@ -462,7 +462,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <h1 class="hname" id="hname"><span>Nasif</span> <span>Imtiaz</span></h1>
         </div>
         <button class="filmcard" id="playFilm" data-cur="Play" aria-label="Play the Robi film with sound">
-          <span><span class="l">Featured film · Robi</span><span class="t" style="display:block">Robi OVC</span><span class="s">Everyday Bangladesh, painted frame by frame.</span></span>
+          <span><span class="l">Featured film · Robi</span><span class="t" style="display:block">Eito Robi</span><span class="s">Everyday Bangladesh, painted frame by frame.</span></span>
           <span class="pb"><svg viewBox="0 0 20 22"><path d="M1 1l18 10L1 21z" fill="currentColor"/></svg></span>
         </button>
       </div>
@@ -734,7 +734,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </footer>
 </main>
 
-<div class="modal" id="player" role="dialog" aria-modal="true" aria-label="Robi film" data-lenis-prevent><span class="mcap">Featured film · Robi OVC</span><button class="x" id="closeFilm" aria-label="Close film">×</button><video id="film" controls playsinline preload="none" poster="media/film.jpg"><source src="media/film.mp4" type="video/mp4"></video></div>
+<div class="modal" id="player" role="dialog" aria-modal="true" aria-label="Robi film" data-lenis-prevent><span class="mcap">Featured film · Eito Robi</span><button class="x" id="closeFilm" aria-label="Close film">×</button><video id="film" controls playsinline preload="none" poster="media/film.jpg"><source src="media/film.mp4" type="video/mp4"></video></div>
 <div class="modal" id="lb" role="dialog" aria-modal="true" aria-label="Image" data-lenis-prevent><button class="x" id="closeLb" aria-label="Close image">×</button><img alt=""></div>
 <div id="case" role="dialog" aria-modal="true" aria-label="Case study" data-lenis-prevent><div class="cbar"><p class="eyebrow" id="cbarT">Case</p><button class="close" id="closeCase">Close <i>×</i></button></div><div class="cbody" id="cbody"></div></div>
 
@@ -838,7 +838,7 @@ const lockScroll = on => { document.body.style.overflow = on ? 'hidden' : ''; if
 
 /* ---------- index ---------- */
 $('#index').innerHTML = CASES.map(c => `<li><button data-open="${c.id}" data-img="${c.thumb}" data-cur="View"><span class="n">${c.n}</span><span class="t">${c.plain}</span><span class="d">${c.d}</span><span class="ar">→</span><img class="th" src="${c.thumb}" alt="" loading="lazy"></button></li>`).join('')
- + `<li><button id="idxFilm" data-img="media/film.jpg" data-cur="Play"><span class="n">06</span><span class="t">Robi · OVC</span><span class="d">Featured film · Play</span><span class="ar">▶</span><img class="th" src="media/film.jpg" alt="" loading="lazy"></button></li>`
+ + `<li><button id="idxFilm" data-img="media/film.jpg" data-cur="Play"><span class="n">06</span><span class="t">SPEC AD</span><span class="d">Featured film · Play</span><span class="ar">▶</span><img class="th" src="media/film.jpg" alt="" loading="lazy"></button></li>`
  + `<li><button data-go="impact" data-img="img/election_art.jpg" data-cur="View"><span class="n">07</span><span class="t">Election campaign</span><span class="d">National scale · Theme song</span><span class="ar">↓</span><img class="th" src="img/election_art.jpg" alt="" loading="lazy"></button></li>`;
 
 /* ---------- hall of ideas ---------- */
