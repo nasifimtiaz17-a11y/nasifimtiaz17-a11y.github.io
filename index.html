@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://nasifimtiaz.com/media/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="intro/night.webp" as="image" type="image/webp">
 <style>
 /* VOICE  a creative director's personal hub: bold, warm, a little playful, never noisy
    IDEA   "the world is grey until an idea touches it" — the cursor paints colour back into black-and-white film
@@ -430,7 +431,22 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   .signwrap .sig{clip-path:none!important}
   #intro{display:none}
 }
+/* night window intro: one lit window in a sleeping city (js/night.js) */
+#night{position:relative;height:760vh;background:var(--bg)}
+#night .n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1324 url(intro/night.webp) 50% 50%/cover no-repeat}
+#night.n-ready .n-stage{background:var(--bg)}
+#night canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+#night .n-hint{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:lowercase;color:#e9e6e0;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7);transition:opacity .3s}
+#night .n-hint i{display:block;width:1px;height:38px;background:linear-gradient(rgba(242,239,233,0),rgba(242,239,233,.85));transform-origin:top;animation:ndrip 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes ndrip{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#night .n-skip{position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--pad);z-index:2;min-height:44px;display:inline-flex;align-items:center;gap:10px;padding:0 18px;border-radius:99px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:lowercase;color:#e9e6e0;background:rgba(10,10,9,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line2);transition:opacity .3s,border-color .3s}
+#night .n-skip:hover{border-color:var(--red)}
+#night .n-skip i{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+#night.n-fail{display:none}
+.nav.n-off{transform:translateY(-110%)}
+@media (prefers-reduced-motion:reduce){#night .n-hint i{animation:none}}
 </style>
+<noscript><style>#night{display:none}</style></noscript>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="blob" id="iblob"></div><div class="num" id="inum">000</div><div class="ic"><span>Nasif Imtiaz</span><span>Ideas. Images. Words. Stories.</span><span>Portfolio 2026</span></div></div>
@@ -448,6 +464,15 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </header>
 
 <main>
+<!-- NIGHT WINDOW INTRO -->
+<section id="night" aria-label="Intro: one lit window in a sleeping city">
+  <div class="n-stage">
+    <canvas aria-hidden="true"></canvas>
+    <div class="n-hint" aria-hidden="true"><span>scroll</span><i></i></div>
+    <a class="n-skip" href="#top" data-cur="Skip"><i></i>skip intro</a>
+  </div>
+</section>
+
 <!-- HERO -->
 <section class="hero" id="top" data-cur="Paint">
   <video id="hv" muted loop playsinline autoplay preload="auto" poster="media/teaser.jpg"><source src="media/teaser.mp4" type="video/mp4"></video>
@@ -832,7 +857,7 @@ function caseHTML(c, i){
 
 /* ---------- smooth scroll ---------- */
 let lenis = null;
-if (!RM && window.Lenis){ try { lenis = new Lenis({lerp: .1, smoothWheel: true}); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } catch (e) { lenis = null; } }
+if (!RM && window.Lenis){ try { lenis = new Lenis({lerp: .1, smoothWheel: true}); window.__lenis = lenis; const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); } catch (e) { lenis = null; } }
 const goTo = (el) => { if (!el) return; if (lenis) lenis.scrollTo(el, {offset: el.id === 'top' ? 0 : -60, duration: 1.4}); else el.scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); };
 const lockScroll = on => { document.body.style.overflow = on ? 'hidden' : ''; if (lenis) on ? lenis.stop() : lenis.start(); };
 
@@ -943,13 +968,13 @@ function sizeHS(){ hsOn = innerWidth >= 900 && !RM; hs.classList.toggle('flat', 
 const prog = $('#prog'), hero = $('#top'), hname = $('#hname'), hint = $('#hint');
 let lastY = 0, ticking = false;
 function onScroll(){
-  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight, y0 = y - hero.offsetTop;
   prog.style.transform = `scaleX(${clamp(y / H)})`;
-  nav.classList.toggle('solid', y > innerHeight * .6);
-  nav.classList.toggle('hide', y > innerHeight && y > lastY + 2 && !nav.classList.contains('open'));
+  nav.classList.toggle('solid', y0 > innerHeight * .6);
+  nav.classList.toggle('hide', y0 > innerHeight && y > lastY + 2 && !nav.classList.contains('open'));
   if (y < lastY - 2) nav.classList.remove('hide');
   lastY = y;
-  if (!RM && y < innerHeight * 1.2){ hname.style.transform = `translateY(${(y * .22).toFixed(1)}px)`; hname.style.opacity = 1 - clamp(y / (innerHeight * .8)); }
+  if (!RM && y0 > -innerHeight && y0 < innerHeight * 1.2){ const yy = Math.max(0, y0); hname.style.transform = `translateY(${(yy * .22).toFixed(1)}px)`; hname.style.opacity = 1 - clamp(yy / (innerHeight * .8)); }
   if (hsOn){ const r = hs.getBoundingClientRect(), d = hs.offsetHeight - innerHeight, q = clamp(-r.top / d); tr.style.transform = `translate3d(${(-q * (tr.scrollWidth - innerWidth)).toFixed(1)}px,0,0)`; }
   ticking = false;
 }
@@ -1077,7 +1102,8 @@ if (RM) intro.remove();
 else {
   const tS = performance.now(); let ready = false;
   const done = () => { ready = true; };
-  hv.addEventListener('canplay', done, {once: true}); setTimeout(done, 2600);
+  if (document.getElementById('night')){ document.addEventListener('night:ready', done, {once: true}); setTimeout(done, 4500); }
+  else { hv.addEventListener('canplay', done, {once: true}); setTimeout(done, 2600); }
   requestAnimationFrame(() => $('#iblob').style.transform = 'scale(1)');
   (function tick(){ const el = performance.now() - tS, p = Math.min(ready ? 1 : .9, el / 1500); inum.textContent = String(Math.round(p * 100)).padStart(3, '0');
     if (p >= 1 && el > 1500){ intro.classList.add('out'); setTimeout(() => intro.remove(), 1200); return; } requestAnimationFrame(tick); })();
@@ -1091,5 +1117,6 @@ addEventListener('load', layout);
 layout(); route();
 }
 </script>
+<script src="js/night.js"></script>
 </body>
 </html>
