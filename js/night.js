@@ -18,8 +18,8 @@ let RM = mq.matches;
 const IVORY = '#F2EFE9', RED = '#E2431D';
 
 // scroll timeline (0..1 through the sticky section)
-const TL = { zoom0: 0.035, zoom1: 0.30, settle1: 0.37, ember0: 0.36, ember1: 0.54,
-             glyphs: [[0.44, 0.55], [0.51, 0.62], [0.58, 0.69]], end0: 0.73, end1: 0.90 };
+const TL = { zoom0: 0.062, zoom1: 0.535, settle1: 0.66, ember0: 0.62, ember1: 0.76,
+             glyphs: [[0.655, 0.73], [0.68, 0.755], [0.705, 0.78]], end0: 0.80, end1: 0.94 };
 
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const mix = (a, b, t) => a + (b - a) * t;
@@ -285,7 +285,7 @@ function drawOrbit(m, t, p) {
   }
   for (let gi = 0; gi < 3; gi++) {
     const [a0, a1] = TL.glyphs[gi], f = clamp((p - a0) / (a1 - a0)); if (f <= 0) continue;
-    const th = gi * 2.094 + 0.9 + (RM ? 0 : (p - TL.ember0) * 9 + t * 0.12);
+    const th = gi * 2.094 + 0.9 + (RM ? 0 : (p - TL.ember0) * 18 + t * 0.12);
     const R = ORB * 1.12, sth = RM ? 0.6 : Math.sin(th), depth = 0.5 + 0.5 * sth;
     const RMP = [[-0.95, -150], [0.72, -250], [0.98, -10]];     // reduced motion: the three sit still beside him
     const px = RM ? oc[0] + RMP[gi][0] * R : oc[0] + Math.cos(th) * R;
