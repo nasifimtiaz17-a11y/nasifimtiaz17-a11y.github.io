@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://nasifimtiaz.com/media/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="intro/night.webp" as="image" type="image/webp">
+<link rel="preload" href="intro/night.webp?v=2" as="image" type="image/webp">
 <style>
 /* VOICE  a creative director's personal hub: bold, warm, a little playful, never noisy
    IDEA   "the world is grey until an idea touches it" — the cursor paints colour back into black-and-white film
@@ -433,7 +433,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 }
 /* night window intro: one lit window in a sleeping city (js/night.js) */
 #night{position:relative;height:540vh;background:var(--bg)}
-#night .n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1324 url(intro/night.webp) 50% 50%/cover no-repeat}
+#night .n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1324 url(intro/night.webp?v=2) 50% 50%/cover no-repeat}
 #night.n-ready .n-stage{background:var(--bg)}
 #night canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 #night .n-hint{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:lowercase;color:#e9e6e0;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7);transition:opacity .3s}
@@ -1117,6 +1117,6 @@ addEventListener('load', layout);
 layout(); route();
 }
 </script>
-<script src="js/night.js"></script>
+<script src="js/night.js?v=2"></script>
 </body>
 </html>
