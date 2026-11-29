@@ -356,6 +356,11 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .url i{width:8px;height:8px;border-radius:50%;background:#5bd68a;box-shadow:0 0 0 4px rgba(91,214,138,.18);animation:live 1.6s ease-in-out infinite}
 @keyframes live{50%{box-shadow:0 0 0 8px rgba(91,214,138,0)}}
 .gal3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;align-items:end}
+.sub{margin-top:clamp(80px,9vw,140px);padding-top:34px;border-top:1px solid var(--line2)}
+.sub h2{font-size:clamp(48px,6.6vw,116px);margin-top:20px}
+.sub .tg{font-size:clamp(22px,2.4vw,36px);color:#e6e3dd;margin-top:16px;max-width:34ch}
+.sub .cgrid{grid-template-columns:minmax(0,1fr);margin-top:clamp(36px,4vw,60px)}
+.sub .rows{max-width:900px}
 
 
 .ripple{position:relative;aspect-ratio:1;max-width:640px;width:100%;margin:0 auto}
@@ -517,7 +522,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   <a href="#work" class="path rv" data-cur="Open">
     <img src="img/gjcoffee.jpg" alt="" loading="lazy">
     <div class="top"><p class="eyebrow" style="color:#e8e5df">Chapter one</p><span class="go">→</span></div>
-    <div><h2 class="disp">Brand<br>work</h2><p>Case files from Gloria Jean’s, Navana Real Estate, Designo, Navana Automotive and Mahanagar Protidin.</p></div>
+    <div><h2 class="disp">Brand<br>work</h2><p>Case files from Gloria Jean’s, Navana Real Estate and Designo, Navana Automotive and Toyota.</p></div>
   </a>
   <a href="#lens" class="path rv d1" data-cur="Open">
     <img src="img/holi.jpg" alt="" loading="lazy">
@@ -807,46 +812,27 @@ const CASES = [
    ['My approach','I applied the same thinking I used for Gloria Jean’s. I brought in AI-based visuals where useful, and built a strategy to position Navana Real Estate as <b>a property solution, not only as buying and selling flats</b>.'],
    ['My role','Brand and content direction, social communication, AI-assisted high-end visualisation, and work on making the brand identity more visible across touchpoints.'],
    ['Status','Some of these brand strategies are now <b>on the way to implementation</b>, with the focus on making the brand identity clearer and more visible.']],
-  imgs:[['img/nre1.jpg','<b>“Designed to live beyond time”</b>'],['img/nre2.jpg','<b>“An oasis in the skyline”</b>']]},
- {id:'designo', n:'03', title:'<em class="st">Designo</em>', plain:'Designo', thumb:'img/designo.jpg', d:'Brand building · Pre-launch',
-  kicker:'Case 03 · Brand Building · Pre-launch', tag:'Building a brand before its first door opens.',
-  rows:[
-   ['What it is','Navana’s new interior design firm — not yet launched.'],
-   ['My role','Shaping the brand from the ground up — <b>positioning, visual language and voice</b>.'],
-   ['Company profile','I designed its <b>company profile</b>, opening with this cover: a dancer whose movement unfolds into architecture.']],
-  imgs:[['img/designo.jpg','<b>Designo company profile</b> — cover']], wide:true},
- {id:'navana-automotive', n:'04', title:'Service, <em class="st">reimagined.</em>', plain:'Navana Automotive Solution', thumb:'img/navana_proto.jpg', d:'Customer experience · Automation',
-  kicker:'Case 04 · Navana Automotive Solution · Customer Experience', tag:'A brand isn’t only what you say in an ad. It’s how every service visit feels.',
+  imgs:[['img/nre1.jpg','<b>“Designed to live beyond time”</b>'],['img/nre2.jpg','<b>“An oasis in the skyline”</b>']],
+  extra:`<section class="sub"><p class="eyebrow">Navana Real Estate · Interior design venture</p><h2 class="disp"><span class="stone">Designo</span></h2><p class="serif tg">Building a brand before its first door opens.</p>
+   <figure style="margin:clamp(36px,4vw,60px) 0 0"><img src="img/designo.jpg" alt="Designo company profile cover" class="frame" data-zoom loading="lazy" style="width:100%"><figcaption class="cap"><b>Designo company profile</b> — cover</figcaption></figure>
+   <div class="cgrid"><div class="rows">${R('What it is','Navana’s new interior design firm — not yet launched.')}${R('My role','Shaping the brand from the ground up — <b>positioning, visual language and voice</b>.')}${R('Company profile','I designed its <b>company profile</b>, opening with this cover: a dancer whose movement unfolds into architecture.')}</div></div></section>`},
+ {id:'navana-automotive', n:'03', title:'Service, <em class="st">reimagined.</em>', plain:'Navana Automotive Solution', thumb:'img/navana_proto.jpg', d:'Toyota · Customer experience · Automation',
+  kicker:'Case 03 · Navana Automotive Solution · Customer Experience · Toyota', tag:'A brand isn’t only what you say in an ad. It’s how every service visit feels.',
   rows:[
    ['The idea','For Navana’s service centres, I conceptualised and prototyped an <b>automated customer journey</b> that turns a routine car service into a connected brand experience — booking, check-in, estimates, records and loyalty in one flow.'],
    ['The journey',`<ol class="steps"><li><div><b>Open the SMS link</b><span>No app needed to start.</span></div></li><li><div><b>Book a service</b><span>Every slot shown is a confirmed day and time.</span></div></li><li><div><b>Check the car in</b><span>Phone and workshop board update together.</span></div></li><li><div><b>Approve the estimate</b><span>Inspection photos and a priced estimate arrive on the phone.</span></div></li><li><div><b>Keep the record, then install</b><span>The app offer comes last — after value is delivered.</span></div></li></ol><p class="serif" style="font-size:32px;margin:20px 0 0;color:#f0eee9">Value first. Install later.</p>`],
    ['One platform','Four connected views: <b>Customer · Workshop OS · Fleet IQ · Admin</b><div class="chips" style="margin-top:14px"><span class="chip">Health IQ</span><span class="chip">Service</span><span class="chip">Parts</span><span class="chip">Care AI</span><span class="chip">Rescue</span><span class="chip">TradeUp</span><span class="chip">Care Club</span></div>']],
-  imgs:[['img/navana_proto.jpg','<b>Working prototype</b> — customer app, walkthrough and workshop controls']]},
- {id:'mahanagar-protidin', n:'05', title:'Mahanagar <em class="st">Protidin</em>', plain:'Mahanagar Protidin', thumb:'img/stone.jpg', d:'News portal · Automation',
-  kicker:'Case 05 · Media Venture · Navana Group', tag:'Founding a news portal with automation.',
-  rows:[
-   ['What it is','A media establishment of Navana Group, a Bangla news portal named <b>Mahanagar Protidin</b>.'],
-   ['My role','<b>One of the founding members.</b> I built the website and the social media presence from the ground up, and I carry the main responsibility for the portal.'],
-   ['Challenge','Building a news portal that normally needs a large team, with a very small team. The work had to be fast, consistent and sustainable without a big newsroom behind it.'],
-   ['My approach','I built the portal around <b>full automation</b>. News published on the website goes to Facebook automatically, so publishing and distribution happen without manual posting for every story.'],
-   ['Team','Started with <b>only two members</b>. A bigger team is being built now, with hiring underway.'],
-   ['Status','<b>Soft launch completed.</b> The website is live and the Facebook page is running.'],
-   ['Outcome','Reach is growing gradually. The portal is <b>one of the fastest news websites in Bangladesh</b>, built and run by a very small team through automation.']],
-  flow:true}
+  imgs:[['img/navana_proto.jpg','<b>Working prototype</b> — customer app, walkthrough and workshop controls']],
+  extra:`<section class="sub"><p class="eyebrow">Toyota | Navana Limited · Brand communication &amp; events</p><h2 class="disp">Moving <span class="stone">Toyota</span></h2><p class="serif tg">When Navana was Toyota’s sole dealer in Bangladesh, I looked after the brand’s overall communication, and the events that brought it to life.</p>
+   <div class="cgrid"><div class="rows">${R('The role','While Navana Limited was <b>Toyota’s sole dealer in Bangladesh</b>, I took care of the <b>overall brand communication</b> for Toyota.')}${R('The work','Model launches and product key visuals, social media, and after-sales communication for the Navana Toyota Service Center, all in one consistent voice, signed off with <b>“Move your world.”</b>')}${R('Events','I also <b>coordinated brand events</b>, including <b>The Launch 2022</b>, which introduced the Toyota Veloz, Raize and Avanza.')}</div></div>
+   <div class="gal3">${F('img/toyota_launch.jpg','<b>The Launch 2022</b> — event coordination','Toyota launch event 2022 with the Veloz, Raize and Avanza')}${F('img/toyota_raize.jpg','<b>Raize · “Style in motion”</b> — model key visual','Toyota Raize key visual')}${F('img/toyota_service.jpg','<b>“Get the best solution from our experts”</b> — service center communication','Navana Toyota Service Center post')}</div></section>`},
 ];
 // election case handled on page; Robi film opens player
-const FLOW = `<svg class="flow" viewBox="0 0 840 230" aria-hidden="true"><defs><pattern id="ms" patternUnits="userSpaceOnUse" x="366" y="16" width="108" height="108"><image href="img/stone.jpg" width="164" height="108" preserveAspectRatio="xMidYMid slice"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#ECEAE5" stroke-width="1.4"/></marker></defs>
-<line class="pulse" x1="150" y1="70" x2="350" y2="70" stroke="rgba(236,234,229,.7)" stroke-width="1.5" stroke-dasharray="4 6" marker-end="url(#ar)"/><line class="pulse" x1="490" y1="70" x2="690" y2="70" stroke="rgba(236,234,229,.7)" stroke-width="1.5" stroke-dasharray="4 6" marker-end="url(#ar)"/>
-<circle cx="95" cy="70" r="52" fill="none" stroke="rgba(236,234,229,.6)" stroke-width="1.4"/><circle cx="420" cy="70" r="54" fill="url(#ms)"/><circle cx="420" cy="70" r="66" fill="none" stroke="rgba(236,234,229,.28)"/><circle cx="745" cy="70" r="52" fill="none" stroke="rgba(236,234,229,.6)" stroke-width="1.4"/>
-<text x="95" y="76" font-family="IBM Plex Mono" font-size="15" letter-spacing="2" fill="#ECEAE5" text-anchor="middle">WEB</text><text x="420" y="79" font-family="Anton" font-size="24" fill="#111" text-anchor="middle">AUTO</text><text x="745" y="76" font-family="IBM Plex Mono" font-size="15" letter-spacing="2" fill="#ECEAE5" text-anchor="middle">FB</text>
-<text x="95" y="166" font-family="Anton" font-size="28" fill="#ECEAE5" text-anchor="middle">WEBSITE</text><text x="420" y="166" font-family="Anton" font-size="28" fill="#ECEAE5" text-anchor="middle">AUTOMATION</text><text x="745" y="166" font-family="Anton" font-size="28" fill="#ECEAE5" text-anchor="middle">FACEBOOK</text>
-<text x="95" y="196" font-family="Inter" font-size="15" fill="#a19e98" text-anchor="middle">News is published</text><text x="420" y="196" font-family="Inter" font-size="15" fill="#a19e98" text-anchor="middle">No manual posting</text><text x="745" y="196" font-family="Inter" font-size="15" fill="#a19e98" text-anchor="middle">Every story, auto-posted</text></svg>`;
 
 function caseHTML(c, i){
   const nx = CASES[(i + 1) % CASES.length];
   let side = '';
   if (c.imgs && !c.wide) side = `<div class="cimgs">${c.imgs.map(([s, cap]) => `<figure><img src="${s}" alt="" class="${c.phone ? '' : 'frame'}" data-zoom style="${c.phone ? 'max-width:360px;margin:0 auto;border-radius:44px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 40px 80px rgba(0,0,0,.8)' : ''}"><figcaption class="cap" style="${c.phone ? 'text-align:center' : ''}">${cap}</figcaption></figure>`).join('')}</div>`;
-  if (c.flow) side = `<div><p class="eyebrow">Publish once · distribute automatically</p>${FLOW}<a class="url" href="https://mohanagarprotidin.com/" target="_blank" rel="noopener"><i></i>mohanagarprotidin.com ↗</a></div>`;
   const wide = c.wide ? `<figure style="margin:clamp(40px,5vw,70px) 0 0"><img src="${c.imgs[0][0]}" alt="" class="frame" data-zoom style="width:100%"><figcaption class="cap">${c.imgs[0][1]}</figcaption></figure>` : '';
   const gal = c.gallery ? `<div class="gal3">${c.gallery.map(([s, cap]) => F(s, cap)).join('')}</div>` : '';
   return `<header class="chead"><p class="eyebrow">${c.kicker}</p><h1 class="disp">${c.title.replace('<em class="st">', '<span class="stone">').replace('</em>', '</span>')}</h1><p class="serif">${c.tag}</p></header>${wide}
@@ -864,8 +850,8 @@ const lockScroll = on => { document.body.style.overflow = on ? 'hidden' : ''; if
 
 /* ---------- index ---------- */
 $('#index').innerHTML = CASES.map(c => `<li><button data-open="${c.id}" data-img="${c.thumb}" data-cur="View"><span class="n">${c.n}</span><span class="t">${c.plain}</span><span class="d">${c.d}</span><span class="ar">→</span><img class="th" src="${c.thumb}" alt="" loading="lazy"></button></li>`).join('')
- + `<li><button id="idxFilm" data-img="media/film.jpg" data-cur="Play"><span class="n">06</span><span class="t">SPEC AD</span><span class="d">Featured film · Play</span><span class="ar">▶</span><img class="th" src="media/film.jpg" alt="" loading="lazy"></button></li>`
- + `<li><button data-go="impact" data-img="img/election_art.jpg" data-cur="View"><span class="n">07</span><span class="t">Election campaign</span><span class="d">National scale · Theme song</span><span class="ar">↓</span><img class="th" src="img/election_art.jpg" alt="" loading="lazy"></button></li>`;
+ + `<li><button id="idxFilm" data-img="media/film.jpg" data-cur="Play"><span class="n">04</span><span class="t">SPEC AD</span><span class="d">Featured film · Play</span><span class="ar">▶</span><img class="th" src="media/film.jpg" alt="" loading="lazy"></button></li>`
+ + `<li><button data-go="impact" data-img="img/election_art.jpg" data-cur="View"><span class="n">05</span><span class="t">Election campaign</span><span class="d">National scale · Theme song</span><span class="ar">↓</span><img class="th" src="img/election_art.jpg" alt="" loading="lazy"></button></li>`;
 
 /* ---------- hall of ideas ---------- */
 const HALL = [
