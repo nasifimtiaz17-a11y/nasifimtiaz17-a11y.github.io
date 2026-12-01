@@ -192,6 +192,7 @@ function layout() {
   W = stage.clientWidth; H = stage.clientHeight;
   dpr = forceDpr || Math.min(window.devicePixelRatio || 1, 2);
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
   portrait = W / H < 0.95;
   const mob = W < 760 || portrait;
   if (mob !== mobileTier) { mobileTier = mob; makeAmbient(mob); makeChips(); }
@@ -206,6 +207,26 @@ function layout() {
 // ---------- images ----------
 const EXT = new Image(), INT = new Image();
 let ES = 1, IS = 1, EXTG = null, INTG = null;
+// the room on film: a seamless loop of him at work takes the painting's place as soon as it can play
+// (same framing as the painting, so every light, particle and label stays where it belongs)
+const VID = document.createElement('video'), ROOM_FILM = 'intro/room.mp4?v=1';
+let VS = 1, film = false;
+function setupFilm() {
+  const save = navigator.connection && navigator.connection.saveData;
+  if (RM || save) return;
+  VID.muted = true; VID.defaultMuted = true; VID.loop = true; VID.playsInline = true; VID.preload = 'auto';
+  VID.setAttribute('muted', ''); VID.setAttribute('playsinline', ''); VID.setAttribute('webkit-playsinline', '');
+  VID.addEventListener('loadeddata', () => { VS = Math.min(VID.videoWidth / SC.int.w, VID.videoHeight / SC.int.h); film = true; syncFilm(); }, { once: true });
+  VID.addEventListener('error', () => { film = false; });
+  fetch(ROOM_FILM).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => { VID.src = URL.createObjectURL(b); VID.load(); }).catch(() => {});
+}
+function syncFilm() {                                    // plays only while the intro is on screen
+  if (!film) return;
+  if (visible && !RM) { if (VID.paused) { const pr = VID.play(); if (pr) pr.catch(() => { film = false; }); } }
+  else if (!VID.paused) VID.pause();
+}
+const roomSrc = () => film && !RM && VID.readyState >= 2 ? [VID, VS] : [INT, IS];
 function drawImg(im, sc, sw, sh, m) {
   const x0 = clamp(-m.x / m.k, 0, sw), y0 = clamp(-m.y / m.k, 0, sh), x1 = clamp((W - m.x) / m.k, 0, sw), y1 = clamp((H - m.y) / m.k, 0, sh);
   if (x1 <= x0 || y1 <= y0) return;
@@ -218,7 +239,8 @@ function drawSway(im, sc, g, m, t, amp, lw, lh, boost) {
     const wgt = g.d[j * g.w + i] / 255; if (wgt < 0.03) continue;
     const sx = i * T, sy = j * T, X = m.x + sx * m.k, Y = m.y + sy * m.k, S = T * m.k;
     if (X > W || Y > H || X + S < 0 || Y + S < 0) continue;
-    const gust = (0.65 + 0.35 * Math.sin(t * 0.21 + sx * 0.001)) * (boost ? boost(sx + T / 2, sy + T / 2) : 1);
+    const bst = boost ? boost(sx + T / 2, sy + T / 2) : 1; if (bst <= 0) continue;
+    const gust = (0.65 + 0.35 * Math.sin(t * 0.21 + sx * 0.001)) * bst;
     const dx = wgt * amp * gust * (Math.sin(t * 0.9 + sx * 0.004 + sy * 0.003) * 0.75 + Math.sin(t * 1.9 + sx * 0.013 + sy * 0.007) * 0.25);
     const dy = wgt * amp * gust * 0.35 * Math.sin(t * 1.15 + sx * 0.006 + 1.3);
     const sw = Math.min(T, lw - sx), shh = Math.min(T, lh - sy);
@@ -285,10 +307,16 @@ function drawExterior(e, t, p) {
 function drawInterior(m, t) {
   const I = SC.int;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  drawImg(INT, IS, I.w, I.h, m);
+  const [src, sc] = roomSrc();
+  drawImg(src, sc, I.w, I.h, m);
   if (RM) return;
-  if (m.k > 0.25) drawSway(INT, IS, INTG, m, t, 5, I.w, I.h, (x, y) =>
-    1 + (inRect(x, y, I.pothos) ? rustle.pothos * 4 : 0) + (inRect(x, y, I.potted) ? rustle.potted * 4 : 0));
+  // the painting gets a breeze; the film already breathes, so there only a tapped plant rustles
+  if (m.k > 0.25) {
+    if (src === INT) drawSway(INT, IS, INTG, m, t, 5, I.w, I.h, (x, y) =>
+      1 + (inRect(x, y, I.pothos) ? rustle.pothos * 4 : 0) + (inRect(x, y, I.potted) ? rustle.potted * 4 : 0));
+    else if (rustle.pothos + rustle.potted > 0.02) drawSway(VID, VS, INTG, m, t, 5, I.w, I.h, (x, y) =>
+      (inRect(x, y, I.pothos) ? rustle.pothos * 4 : 0) + (inRect(x, y, I.potted) ? rustle.potted * 4 : 0));
+  }
   ctx.globalCompositeOperation = 'lighter';
   sprite(G.lamp, m.x + I.lamp[0] * m.k, m.y + (I.lamp[1] + 8) * m.k, (420 + lampBoost * 260) * m.k, 0.16 + 0.04 * Math.sin(t * 0.8) + lampBoost * 0.45);
   const fl = 0.5 + 0.25 * Math.sin(t * 3.1) + 0.15 * Math.sin(t * 7.3 + 1) + 0.1 * Math.sin(t * 13.7);
@@ -637,14 +665,14 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true });
 
-new IntersectionObserver(es => { for (const e of es) visible = e.isIntersecting; }, { threshold: 0 }).observe(root);
+new IntersectionObserver(es => { for (const e of es) visible = e.isIntersecting; syncFilm(); }, { threshold: 0 }).observe(root);
 let lastW = 0, lastH = 0, rto = 0;
 new ResizeObserver(() => {
   const w = stage.clientWidth, h = stage.clientHeight;
   if (w === lastW && Math.abs(h - lastH) < lastH * 0.12) return;
   clearTimeout(rto); rto = setTimeout(() => { lastW = stage.clientWidth; lastH = stage.clientHeight; if (running) layout(); }, 80);
 }).observe(stage);
-mq.addEventListener('change', e => { RM = e.matches; needDraw = true; stopAuto(); });
+mq.addEventListener('change', e => { RM = e.matches; needDraw = true; stopAuto(); syncFilm(); });
 
 // skip: jump straight to the hero, no scroll animation through the intro
 skip.addEventListener('click', e => {
@@ -659,7 +687,7 @@ window.__night = {
   run() { frozen = false; },
   tap(x, y) { return onTap(x, y); },
   step(dt) { render(pS, dt); },
-  info() { return { W, H, dpr, portrait, ready: running, auto: !!auto, chips: chips.length, p: pS, skillT }; }
+  info() { return { W, H, dpr, portrait, ready: running, auto: !!auto, chips: chips.length, p: pS, skillT, film: film && !VID.paused && VID.readyState >= 2, filmTime: VID.currentTime }; }
 };
 
 async function loadImg(im, url) { const b = await (await fetch(url)).blob(); im.src = URL.createObjectURL(b); await im.decode().catch(() => {}); }
@@ -681,6 +709,7 @@ async function start() {
   onScroll();
   document.dispatchEvent(new Event('night:ready'));
   requestAnimationFrame(frame);
+  setupFilm();                                         // the film loads behind the scenes; the painting holds until it can play
 }
 start().catch(err => { console.warn('night intro off', err); root.classList.add('n-fail'); document.dispatchEvent(new Event('night:ready')); });
 })();
