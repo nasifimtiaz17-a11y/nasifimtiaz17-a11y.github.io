@@ -68,8 +68,9 @@ function makeChips() {
     chips.push({ c, w: c.width / S, h: c.height / S, th0: i * 2.399 + 0.4, rr: 0.8 + r() * 0.4, oy: -150 + ((i * 3) % 4) * 95 + r() * 40,
       dir: i % 3 === 1 ? -1 : 1, bh: r(), e0: 0 });
   }
-  const span = 0.08;                                     // all skills are out by ~0.56
-  chips.forEach((c, i) => c.e0 = TL.skills0 + span * (n > 1 ? i / (n - 1) : 0));
+  // the skills don't wait for scrolling: once the room fills the screen they come out on their own,
+  // one after another, all within ~2.7 s (scrolling on past them brings any stragglers out at once)
+  chips.forEach((c, i) => c.t0 = SKILL_SPAN * (n > 1 ? i / (n - 1) : 0));
 }
 
 // ---------- three crafts drawn in light: camera frame, song, conversation ----------
@@ -330,7 +331,8 @@ function drawInterior(m, t) {
 }
 
 // ---------- the orbit: lamp light, skills from the screen, three crafts; then a constellation that flies out ----------
-let orbitT = 0;
+let orbitT = 0, skillT = 0;
+const SKILL_SPAN = 2.0, SKILL_GROW = 0.7;
 function drawOrbit(m, t, p) {
   const I = SC.int;
   const v = clamp((p - TL.ember0) / (TL.ember1 - TL.ember0));
@@ -384,10 +386,10 @@ function drawOrbit(m, t, p) {
   const ocs = portrait ? [m.x + (I.head[0] + 10) * m.k, fcy + H * 0.2] : [m.x + (I.head[0] - 10) * m.k, m.y + (I.head[1] + 120) * m.k];
   const rxBase = Math.min(W * 0.3, 560), oyS = m.k * (portrait ? 0.95 : 1);
   chips.forEach(c => {
-    const born = RM ? smooth(c.e0, c.e0 + 0.04, p) : clamp((p - c.e0) / 0.04); if (born <= 0) return;
+    const born = RM ? smooth(TL.skills0, TL.skills0 + 0.04, p) : Math.max(clamp((skillT - c.t0) / SKILL_GROW), clamp((p - 0.60) / 0.08)); if (born <= 0) return;
     const k = easeIO(born);
     const bx = m.x + I.monitorEdge[0] * m.k, by = m.y + mix(I.monitorEdge[1], I.monitorEdge[2], c.bh) * m.k;
-    const th = RM ? c.th0 : c.th0 + (pf - TL.skills0) * 6 * c.dir + orbitT * 0.1 * c.dir;
+    const th = RM ? c.th0 : c.th0 + (pf - TL.skills0) * 6 * c.dir + orbitT * 0.16 * c.dir;
     const sth = Math.sin(th), depth = 0.5 + 0.5 * sth, rx = rxBase * c.rr;
     const sc = (0.45 + 0.55 * k) * (0.8 + 0.32 * depth) * (portrait ? 0.9 : 1);
     let qx = ocs[0] + Math.cos(th) * rx;
@@ -606,6 +608,7 @@ function frame(now) {
   if (!frozen && !RM) {
     time += dt;
     orbitT += dt * (1 - smooth(TL.const0 - 0.02, TL.const0 + 0.02, pS));
+    skillT = pS >= TL.skills0 ? skillT + dt : Math.max(0, skillT - dt * 4);
     lampBoost *= Math.exp(-dt * 2.2); rustle.pothos *= Math.exp(-dt * 1.3); rustle.potted *= Math.exp(-dt * 1.3);
   }
   const pT = progress();
@@ -652,11 +655,11 @@ skip.addEventListener('click', e => {
 
 // test hooks (used by the headless check; harmless otherwise)
 window.__night = {
-  jump(p, t, ot) { frozen = true; time = t ?? time; orbitT = ot ?? time; pS = p; render(pS, 0); },
+  jump(p, t, ot, st) { frozen = true; time = t ?? time; orbitT = ot ?? time; skillT = st ?? (p >= TL.skills0 ? 99 : 0); pS = p; render(pS, 0); },
   run() { frozen = false; },
   tap(x, y) { return onTap(x, y); },
   step(dt) { render(pS, dt); },
-  info() { return { W, H, dpr, portrait, ready: running, auto: !!auto, chips: chips.length, p: pS }; }
+  info() { return { W, H, dpr, portrait, ready: running, auto: !!auto, chips: chips.length, p: pS, skillT }; }
 };
 
 async function loadImg(im, url) { const b = await (await fetch(url)).blob(); im.src = URL.createObjectURL(b); await im.decode().catch(() => {}); }
