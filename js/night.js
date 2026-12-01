@@ -25,8 +25,8 @@ const SKILLS = ['Brand Communication', 'Creative Strategy', 'Songwriting', 'Visu
   'Copy Direction', 'Content Ideation', 'Brand Strategy', 'AI-Assisted Visualization', 'Social Content Development'];
 
 // scroll timeline (0..1 through the sticky section)
-const TL = { zoom0: 0.05, zoom1: 0.47, settle1: 0.56, ember0: 0.54, ember1: 0.68, skills0: 0.555, skills1: 0.74,
-             glyphs: [[0.60, 0.68], [0.63, 0.71], [0.66, 0.74]], const0: 0.755, const1: 0.82, fly0: 0.82, fly1: 0.90, end0: 0.84, end1: 0.96 };
+const TL = { zoom0: 0.05, zoom1: 0.47, settle1: 0.56, ember0: 0.45, ember1: 0.60, skills0: 0.44, skills1: 0.74,
+             glyphs: [[0.50, 0.58], [0.53, 0.61], [0.56, 0.64]], const0: 0.755, const1: 0.82, fly0: 0.82, fly1: 0.90, end0: 0.84, end1: 0.96 };
 // pacing when it plays itself: [timeline point, seconds to get there from the previous point]
 const AUTO = [[TL.zoom0, 0.6], [TL.zoom1, 5.2], [TL.settle1, 1.5], [TL.skills1, 4.8], [TL.const1, 1.7], [TL.fly1, 1.5], [1.0, 1.6]];
 
@@ -68,7 +68,7 @@ function makeChips() {
     chips.push({ c, w: c.width / S, h: c.height / S, th0: i * 2.399 + 0.4, rr: 0.8 + r() * 0.4, oy: -150 + ((i * 3) % 4) * 95 + r() * 40,
       dir: i % 3 === 1 ? -1 : 1, bh: r(), e0: 0 });
   }
-  const span = TL.skills1 - 0.07 - TL.skills0;
+  const span = 0.08;                                     // all skills are out by ~0.56
   chips.forEach((c, i) => c.e0 = TL.skills0 + span * (n > 1 ? i / (n - 1) : 0));
 }
 
@@ -384,7 +384,7 @@ function drawOrbit(m, t, p) {
   const ocs = portrait ? [m.x + (I.head[0] + 10) * m.k, fcy + H * 0.2] : [m.x + (I.head[0] - 10) * m.k, m.y + (I.head[1] + 120) * m.k];
   const rxBase = Math.min(W * 0.3, 560), oyS = m.k * (portrait ? 0.95 : 1);
   chips.forEach(c => {
-    const born = RM ? smooth(c.e0, c.e0 + 0.05, p) : clamp((p - c.e0) / 0.055); if (born <= 0) return;
+    const born = RM ? smooth(c.e0, c.e0 + 0.04, p) : clamp((p - c.e0) / 0.04); if (born <= 0) return;
     const k = easeIO(born);
     const bx = m.x + I.monitorEdge[0] * m.k, by = m.y + mix(I.monitorEdge[1], I.monitorEdge[2], c.bh) * m.k;
     const th = RM ? c.th0 : c.th0 + (pf - TL.skills0) * 6 * c.dir + orbitT * 0.1 * c.dir;
@@ -521,7 +521,8 @@ function render(p, dt) {
     if (xf < 1) drawExterior(0, t, p);
     if (xf > 0) { ctx.globalAlpha = xf; drawInterior(im, t); ctx.globalAlpha = 1; }
   } else if (p < TL.zoom1) {
-    drawExterior(e, t, p);
+    const iw = drawExterior(e, t, p);
+    if (p >= Math.min(TL.ember0, TL.skills0)) im = iw;
   } else {
     im = intCam(p);
     drawInterior(im, t);
@@ -651,7 +652,7 @@ skip.addEventListener('click', e => {
 
 // test hooks (used by the headless check; harmless otherwise)
 window.__night = {
-  jump(p, t) { frozen = true; time = t ?? time; orbitT = time; pS = p; render(pS, 0); },
+  jump(p, t, ot) { frozen = true; time = t ?? time; orbitT = ot ?? time; pS = p; render(pS, 0); },
   run() { frozen = false; },
   tap(x, y) { return onTap(x, y); },
   step(dt) { render(pS, dt); },
