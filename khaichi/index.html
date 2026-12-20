@@ -143,14 +143,24 @@ button,input,select{font:inherit;color:inherit}
 .gone{display:inline-block;font:600 13px/1.6 "Noto Serif Bengali",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
 .none{color:var(--muted);font-size:15px;margin-top:22px}
 #empty{padding:30px 0;color:var(--muted)}
+.dpick{display:grid;gap:4px;font-weight:600;font-size:15px}
+.dpick select{min-height:50px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 10px;font-size:18px;font-weight:600}
+#note{margin:6px 0 0;color:var(--muted);font-size:15px}#note:empty{display:none}
+.endbar{margin-top:22px;background:var(--band);color:var(--bandink);border-radius:16px;padding:16px;display:grid;gap:12px}
+.endbar p{margin:0;font-weight:600;font-size:17px}
+.endbar .two{display:flex;gap:8px;flex-wrap:wrap}
+.endbar .btn.alt{color:var(--bandink);border-color:var(--bandink)}
 </style>
 <section id="listsec" aria-label="দোকানের তালিকা">
 <div class="ctl">
-<input id="q" type="search" placeholder="দোকান, খাবার বা এলাকা খুঁজুন" autocomplete="off">
+<label class="dpick" for="dsel"><span>কোন জেলার দোকান দেখবেন?</span><select id="dsel"></select></label>
+<input id="q" type="search" placeholder="সব জেলার দোকান, খাবার বা এলাকা খুঁজুন" autocomplete="off">
 <div class="chips" id="cats" role="group" aria-label="খাবারের ধরন"></div>
 <label class="only" for="only"><input type="checkbox" id="only"> শুধু যেগুলোয় খেয়েছি</label>
 </div>
+<p id="note" aria-live="polite"></p>
 <div id="list"><p id="empty">তালিকা আসছে…</p></div>
+<div class="endbar"><p id="endtx">যেগুলোয় খেয়েছেন টিক দিন, তারপর কার্ড বানান।</p><div class="two"><button class="btn" id="mk2" type="button">আমার কার্ড বানান</button><button class="btn alt" id="other" type="button">অন্য জেলা দেখুন</button></div></div>
 <p class="none" id="missing"></p>
 </section>
 </main>
@@ -198,14 +208,14 @@ const FILL=n=>n<=0?null:n===1?'#ffd36b':n<=3?'#ffa53a':n<=6?'#f2641f':'#c4211b';
 const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 let P=[],MAP={},byD={},order=[];
-const st={t:new Set(),home:'',nm:'',q:'',cat:'',only:false,fc:''};
+const st={t:new Set(),home:'',nm:'',q:'',cat:'',only:false,fc:'',v:''};
 let friend=null;
 
 /* ---------- saving ---------- */
 const LS='khaichhi-v1';
 function save(){
- const d={t:[...st.t],home:st.home,nm:st.nm,q:st.q,cat:st.cat,only:st.only,fc:st.fc};
- try{localStorage.setItem(LS,JSON.stringify({t:d.t,home:d.home,nm:d.nm}))}catch(e){}
+ const d={t:[...st.t],home:st.home,nm:st.nm,q:st.q,cat:st.cat,only:st.only,fc:st.fc,v:st.v};
+ try{localStorage.setItem(LS,JSON.stringify({t:d.t,home:d.home,nm:d.nm,v:st.v}))}catch(e){}
  return d;
 }
 
@@ -252,7 +262,8 @@ function match(p){
 }
 const since=p=>p.y?(p.x?'শুরু '+bn(p.y):bn(p.y)+' থেকে'):p.ys?p.ys:'';
 function renderList(){
- const html=order.map(d=>{
+ const q=st.q.trim(),wide=!!q||st.only,ds=wide?order:(byD[st.v]?[st.v]:[]);
+ const html=ds.map(d=>{
   const all=byD[d],items=all.filter(match);if(!items.length)return '';
   const got=all.filter(p=>st.t.has(p.id)).length;
   const mine=d===st.home;
@@ -260,16 +271,23 @@ function renderList(){
    const sub=[p.a,p.f].filter(Boolean).join(' · '),yr=since(p),fr=(p.x?'<span class="gone">এখন নেই</span>':'')+(friend&&friend.has(p.id)?'<span class="fr">বন্ধু গেছে</span>':'');
    return `<label class="it"><input type="checkbox" data-id="${p.id}"${st.t.has(p.id)?' checked':''}><span class="box" aria-hidden="true"></span><span class="tx"><b>${esc(p.n)}${fr}</b><small>${esc(sub)}</small></span>${yr?`<span class="yr">${esc(yr)}</span>`:'<span></span>'}</label>`}).join('')+'</section>';
  }).join('');
- $('list').innerHTML=html||'<p id="empty">কিছু পাওয়া গেল না। অন্য কিছু লিখে খুঁজুন।</p>';
+ $('note').textContent=q?`সব জেলায় খোঁজা হচ্ছে: "${q}"`:st.only?'সব জেলায় আপনার টিক দেওয়া দোকান':'';
+ $('list').innerHTML=html||`<p id="empty">${wide?'কিছু পাওয়া গেল না। অন্য কিছু লিখে খুঁজুন।':'এই জেলায় এই ধরনের দোকান নেই। "সব" চাপুন বা অন্য জেলা বেছে নিন।'}</p>`;
+ endTx();
 }
+const DIV=[['ঢাকা বিভাগ',13],['চট্টগ্রাম বিভাগ',11],['রাজশাহী বিভাগ',8],['খুলনা বিভাগ',10],['বরিশাল বিভাগ',6],['সিলেট বিভাগ',4],['রংপুর বিভাগ',8],['ময়মনসিংহ বিভাগ',4]];
+function dOpt(k){const all=byD[k]||[],got=all.filter(p=>st.t.has(p.id)).length;return `${DN[k]} (${got?bn(got)+'/':''}${bn(all.length)})`}
+function fillDsel(){let i=0;$('dsel').innerHTML=DIV.map(([n,c])=>{const g=DIST.slice(i,i+c).filter(([k])=>byD[k]);i+=c;return g.length?`<optgroup label="${n}">`+g.map(([k])=>`<option value="${k}">${esc(dOpt(k))}</option>`).join('')+'</optgroup>':''}).join('');$('dsel').value=st.v}
+function updDsel(){for(const o of $('dsel').options)o.textContent=dOpt(o.value)}
+function endTx(){const n=st.t.size;$('endtx').textContent=n?`এ পর্যন্ত ${bn(n)}টা দোকানে টিক দিয়েছেন। এবার কার্ড বানিয়ে শেয়ার করুন।`:'যেগুলোয় খেয়েছেন টিক দিন, তারপর কার্ড বানান।'}
 let baseOrder=[];
 function setOrder(){order=st.home&&byD[st.home]?[st.home,...baseOrder.filter(d=>d!==st.home)]:baseOrder.slice()}
-function homeHint(){const n=st.home&&byD[st.home]?byD[st.home].length:0;$('homehint').hidden=!n;if(n)$('hhtx').textContent=`${DN[st.home]} জেলার ${bn(n)}টা দোকান তালিকার একদম শুরুতে আনা হয়েছে।`}
+function homeHint(){const n=st.home&&byD[st.home]?byD[st.home].length:0;$('homehint').hidden=!n;if(n)$('hhtx').textContent=`নিচের তালিকায় এখন ${DN[st.home]} জেলার ${bn(n)}টা দোকান।`}
 function clearFilters(){st.q='';st.cat='';st.only=false;$('q').value='';$('only').checked=false;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===''))}
 function showGroup(k){if(!byD[k])return;
- if(!$('g-'+k)){st.q='';st.cat='';st.only=false;$('q').value='';$('only').checked=false;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===''));renderList();save()}
- const g=$('g-'+k);if(g)g.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-function heads(){for(const d of order){const h=document.querySelector(`#g-${d} h3 .ct`);if(h)h.textContent=bn(byD[d].filter(p=>st.t.has(p.id)).length)+'/'+bn(byD[d].length)}}
+ st.v=k;$('dsel').value=k;clearFilters();renderList();save();
+ $('listsec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
+function heads(){for(const d of order){const h=document.querySelector(`#g-${d} h3 .ct`);if(h)h.textContent=bn(byD[d].filter(p=>st.t.has(p.id)).length)+'/'+bn(byD[d].length)}updDsel();endTx()}
 
 /* ---------- compare ---------- */
 function compare(){
@@ -310,12 +328,15 @@ async function makeCard(){
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 let blob=null,url=null;
-$('mk').addEventListener('click',async()=>{
- $('mk').disabled=true;$('mk').textContent='কার্ড বানানো হচ্ছে…';
+let lastBtn=null;
+async function openCard(btn){
+ lastBtn=btn;const lab=btn.textContent;btn.disabled=true;btn.textContent='কার্ড বানানো হচ্ছে…';
  try{blob=await makeCard();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('cardimg').src=url;shareOk();$('view').classList.add('on');$('close').focus()}catch(e){console.warn(e)}
- $('mk').disabled=false;$('mk').textContent='আমার কার্ড বানান';
-});
-$('close').addEventListener('click',()=>{$('view').classList.remove('on');$('mk').focus()});
+ btn.disabled=false;btn.textContent=lab;
+}
+$('mk').addEventListener('click',()=>openCard($('mk')));
+$('mk2').addEventListener('click',()=>openCard($('mk2')));
+$('close').addEventListener('click',()=>{$('view').classList.remove('on');(lastBtn||$('mk')).focus()});
 $('view').addEventListener('click',e=>{if(e.target.id==='view')$('close').click()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('view').classList.contains('on'))$('close').click()});
 const FN='koi-koi-khaichi.png',STXT='আমার খাওয়ার ম্যাপ। আপনি কই কই খাইছেন? https://nasifimtiaz.com/khaichi/';
@@ -335,7 +356,9 @@ $('list').addEventListener('change',e=>{const id=e.target.dataset&&e.target.data
 let qt=0;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{renderList();save()},120)});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderList();save()});
 $('only').addEventListener('change',e=>{st.only=e.target.checked;renderList();save()});
-$('home').addEventListener('change',e=>{st.home=e.target.value;if(st.home)clearFilters();save();setOrder();renderList();drawMap();homeHint();if(st.home)setTimeout(()=>showGroup(st.home),350)});
+$('home').addEventListener('change',e=>{st.home=e.target.value;if(st.home){st.v=st.home;$('dsel').value=st.v;clearFilters()}save();setOrder();renderList();drawMap();homeHint();if(st.home)setTimeout(()=>{if(st.v===st.home)$('listsec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},350)});
+$('dsel').addEventListener('change',e=>{st.v=e.target.value;clearFilters();renderList();save();const r=$('listsec').getBoundingClientRect();if(r.top<0)$('listsec').scrollIntoView({block:'start'})});
+$('other').addEventListener('click',()=>{$('listsec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{$('dsel').focus();try{$('dsel').showPicker()}catch(e){}},400)});
 $('hhgo').addEventListener('click',()=>showGroup(st.home));
 $('nm').addEventListener('input',e=>{st.nm=e.target.value;save()});
 $('fc').addEventListener('input',e=>{st.fc=e.target.value.trim();save();compare()});
@@ -361,9 +384,9 @@ async function start(d){
  const rank=Object.fromEntries(DIST.map(([k],i)=>[k,i]));
  baseOrder=Object.keys(byD).sort((a,b)=>a==='dhaka'?-1:b==='dhaka'?1:a==='chittagong'?-1:b==='chittagong'?1:(byD[b].length-byD[a].length)||rank[a]-rank[b]);
  const ids=new Set(P.map(p=>p.id));
- st.t=new Set((d.t||[]).filter(x=>ids.has(x)));st.home=DN[d.home]?d.home:'';st.nm=d.nm||'';st.q=d.q||'';st.cat=CN[d.cat]!==undefined?d.cat||'':'';st.only=!!d.only;st.fc=d.fc||'';
+ st.t=new Set((d.t||[]).filter(x=>ids.has(x)));st.home=DN[d.home]?d.home:'';st.v=byD[d.v]?d.v:byD[st.home]?st.home:'dhaka';st.nm=d.nm||'';st.q=d.q||'';st.cat=CN[d.cat]!==undefined?d.cat||'':'';st.only=!!d.only;st.fc=d.fc||'';
  const h=location.hash.slice(1);if(/^k-1-/i.test(h)&&!st.fc)st.fc=h.slice(2);
- setOrder();homeHint();
+ setOrder();homeHint();fillDsel();
  $('home').value=st.home;$('nm').value=st.nm;$('q').value=st.q;$('only').checked=st.only;$('fc').value=st.fc;
  [...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===st.cat));
  const miss=DIST.filter(([k])=>!byD[k]).map(([,n])=>n);
