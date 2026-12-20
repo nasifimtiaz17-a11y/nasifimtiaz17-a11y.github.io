@@ -1,9 +1,9 @@
 [
 {"id": "d01", "d": "dhaka", "n": "হাজীর বিরিয়ানি", "a": "নাজিরাবাজার, কাজী আলাউদ্দিন রোড", "f": "খাসির বিরিয়ানি", "c": "b", "s": "https://www.prothomalo.com/business/উদ্যোক্তা/kkmedvwb4p", "y": 1939, "o": 1},
-{"id": "d02", "d": "dhaka", "n": "নান্না বিরিয়ানি", "a": "বেচারাম দেউড়ি", "f": "মোরগ পোলাও", "c": "b", "s": "https://bangla.thedailystar.net/life-living/food-recipe/news-537766", "y": 1962, "o": 1},
+{"id": "d02", "d": "dhaka", "n": "হাজী নান্না বিরিয়ানি", "a": "বেচারাম দেউড়ি", "f": "মোরগ পোলাও", "c": "b", "s": "https://bangla.thedailystar.net/life-living/food-recipe/news-537766", "y": 1962, "o": 1},
 {"id": "d03", "d": "dhaka", "n": "ফখরুদ্দিন বিরিয়ানি", "a": "শুরু ভিকারুননিসার ক্যান্টিনে", "f": "কাচ্চি", "c": "b", "s": "https://bangla.thedailystar.net/life-living/food-recipe/news-537766", "y": 1965},
 {"id": "d04", "d": "dhaka", "n": "হানিফ বিরিয়ানি", "a": "নাজিরাবাজার", "f": "কাচ্চি", "c": "b", "s": "https://www.banglatribune.com/lifestyle/791572/", "y": 1975, "o": 1},
-{"id": "d05", "d": "dhaka", "n": "মাখন বিরিয়ানি", "a": "পুরান ঢাকা", "f": "বিরিয়ানি", "c": "b", "s": "https://www.banglatribune.com/lifestyle/791572/", "o": 1},
+{"id": "d05", "d": "dhaka", "n": "মাখন বিরিয়ানি", "a": "রায়সাহেব বাজার", "f": "বিরিয়ানি", "c": "b", "s": "https://www.banglatribune.com/lifestyle/791572/", "o": 1},
 {"id": "d06", "d": "dhaka", "n": "হোটেল আল রাজ্জাক", "a": "বংশাল", "f": "কাচ্চি, খাসির গ্লাসি", "c": "b", "s": "https://www.tbsnews.net/node/1200681", "ys": "নব্বইয়ের দশক", "o": 1},
 {"id": "d07", "d": "dhaka", "n": "স্টার হোটেল অ্যান্ড কাবাব", "a": "শুরু ঠাঁটারীবাজারে, এখন অনেক শাখা", "f": "খাসির লেগ, কাবাব, কাচ্চি", "c": "k", "s": "https://www.tbsnews.net/node/1200681", "y": 1965},
 {"id": "d08", "d": "dhaka", "n": "রাব্বানী হোটেল", "a": "মিরপুর ১১", "f": "গরুর ভুনা, চা", "c": "d", "s": "https://www.tbsnews.net/node/1200681", "y": 1972},
@@ -439,5 +439,19 @@
 {"id": "v258", "d": "narail", "n": "সাহ সুইটস", "a": "লক্ষ্মীপাশা পুরাতন খেয়াঘাট", "f": "নলেন গুড়ের সন্দেশ", "c": "m", "s": "https://dhakamail.com/country/207490"},
 {"id": "v259", "d": "narail", "n": "সুরেন্দ্র সুইটস", "a": "লোহাগড়া বাজার", "f": "নলেন গুড়ের সন্দেশ", "c": "m", "s": "https://dhakamail.com/country/207490"},
 {"id": "v260", "d": "borguna", "n": "হোটেল সাগর", "a": "তালতলী", "f": "দেশি খাবার", "c": "d", "s": "https://bn.wikivoyage.org/wiki/%E0%A6%A4%E0%A6%BE%E0%A6%B2%E0%A6%A4%E0%A6%B2%E0%A7%80"},
-{"id": "v261", "d": "narayanganj", "n": "নীলা মার্কেট", "a": "রূপগঞ্জ", "f": "হাঁসের মাংস-চিতই পিঠা, গরম মিষ্টি", "c": "d", "s": "https://www.prothomalo.com/bangladesh/district/qplihp4b6d"}
+{"id": "v261", "d": "narayanganj", "n": "নীলা মার্কেট", "a": "রূপগঞ্জ", "f": "হাঁসের মাংস-চিতই পিঠা, গরম মিষ্টি", "c": "d", "s": "https://www.prothomalo.com/bangladesh/district/qplihp4b6d"},
+{"id": "v262", "d": "dhaka", "n": "বোখারী বিরিয়ানি", "a": "নাজিরাবাজার", "f": "বিরিয়ানি", "c": "b", "s": "https://en.prothomalo.com/lifestyle/5j2cgkma56", "o": 1},
+{"id": "v263", "d": "dhaka", "n": "বুদ্দু বিরিয়ানি", "a": "ফরিদাবাদ", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v264", "d": "dhaka", "n": "শাহ্ সাহেবের বিরিয়ানি", "a": "চকবাজার", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v265", "d": "dhaka", "n": "রহিম বিরিয়ানি হাউস", "a": "সূত্রাপুর", "f": "বিরিয়ানি", "c": "b", "s": "https://www.prothomalo.com/lifestyle/recipe/v9f7bhuqbj", "o": 1},
+{"id": "v266", "d": "dhaka", "n": "মানিক চানের বিরিয়ানি", "a": "মিটফোর্ড, দিগুবাবু লেন", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v267", "d": "dhaka", "n": "করিম বিরিয়ানি", "a": "নয়াবাজার", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v268", "d": "dhaka", "n": "রশি বিরিয়ানি", "a": "মালিটোলা", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v269", "d": "dhaka", "n": "মামুন বিরিয়ানি", "a": "নাজিরাবাজার", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v270", "d": "dhaka", "n": "কাশ্মীর বিরিয়ানি হাউস", "a": "ইসলামপুর", "f": "বিরিয়ানি", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v271", "d": "dhaka", "n": "ঝুনু বিরিয়ানি (ঝুনু পোলাও ঘর)", "a": "নারিন্দা", "f": "বিরিয়ানি, পোলাও", "c": "b", "s": "https://www.ajkerpatrika.com/lifestyle/ajp3jrsfaq9tj", "o": 1},
+{"id": "v272", "d": "dhaka", "n": "রয়েল রেস্টুরেন্ট", "a": "লালবাগ", "f": "বিরিয়ানি", "c": "b", "s": "https://www.dailyjanakantha.com/different-news/news/745816", "o": 1},
+{"id": "v273", "d": "dhaka", "n": "আল মদিনা বিরিয়ানি হাউস (রাজার বিরিয়ানি)", "a": "আমলীগোলা, লালবাগ", "f": "বিরিয়ানি", "c": "b", "s": "https://www.dailyjanakantha.com/different-news/news/745816", "o": 1},
+{"id": "v274", "d": "dhaka", "n": "যাইতুন বিরিয়ানি হাউস", "a": "চৌধুরীবাজার, লালবাগ", "f": "বিরিয়ানি", "c": "b", "s": "https://www.dailyjanakantha.com/different-news/news/745816", "o": 1},
+{"id": "v275", "d": "dhaka", "n": "কলকাতা কাচ্চি", "a": "সাতরওজা", "f": "কাচ্চি", "c": "b", "s": "https://www.protidinersangbad.com/todays-newspaper/5-mishali/384434", "o": 1}
 ]
