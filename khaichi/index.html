@@ -171,6 +171,7 @@ button,input,select{font:inherit;color:inherit}
 #view .in{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%;display:grid;gap:10px}
 #view img{width:100%;height:auto;border-radius:10px;display:block}
 #view .two{display:flex;gap:8px;flex-wrap:wrap}#view .two .btn{flex:1 1 140px}
+.capbox{margin:0;padding:8px 12px;border:2px dashed var(--line);border-radius:10px;font-size:15px;line-height:1.5;user-select:all;-webkit-user-select:all}
 .btn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
 .btn.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:#c13584;color:#fff}
 #vhint{margin:0;font-size:15px;color:var(--muted)}
@@ -180,7 +181,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:6px}
 <div id="view" role="dialog" aria-modal="true" aria-label="আপনার খাওয়ার কার্ড">
 <div class="in">
 <img id="cardimg" alt="আপনার খাওয়ার কার্ড">
-<p id="vhint">ফেসবুক বা ইনস্টাগ্রামে দিন, অথবা ছবি সেভ করে নিজে পোস্ট করুন।</p>
+<p id="vhint">ফেসবুক বা ইনস্টাগ্রামে চাপলে লিংকসহ ক্যাপশন কপি হয়ে যাবে। পোস্ট লেখার ঘরে চেপে ধরে Paste করুন।</p><p class="capbox" id="captx">আমার খাওয়ার ম্যাপ। আপনি কই কই খাইছেন? নিজেরটা বানান এখানে: nasifimtiaz.com/khaichi</p>
 <div class="two"><button class="btn fb" id="fb" type="button">ফেসবুকে দিন</button><button class="btn ig" id="ig" type="button">ইনস্টাগ্রামে দিন</button></div><div class="two"><button class="btn alt" id="save" type="button">ছবি সেভ করুন</button><button class="btn alt" id="close" type="button">বন্ধ করুন</button></div>
 </div>
 </div>
@@ -326,7 +327,7 @@ async function makeCard(){
  x.fillStyle='#1d1206';x.font=`500 26px "Noto Serif Bengali",sans-serif`;
  const lines=[];if(s.top)lines.push(`সবচেয়ে বেশি: ${CN[s.top[0]]}`);if(s.old)lines.push(`সবচেয়ে পুরোনো: ${s.old.n} (${bn(s.old.y)})`);if(st.home)lines.push(`বাড়ি: ${DN[st.home]}`);
  for(const L of lines){for(const l of wrap(x,L,rw)){if(y>CH-150)break;x.fillText(l,rx,y+26);y+=34}y+=12}
- x.fillStyle='#1d1206';x.fillRect(0,CH-90,CW,90);x.fillStyle='#ffcf4a';x.font=`600 30px "Noto Serif Bengali",sans-serif`;x.fillText('আপনি কই কই খাইছেন?  nasifimtiaz.com/khaichi',56,CH-34);
+ x.fillStyle='#1d1206';x.fillRect(0,CH-104,CW,104);x.fillStyle='#ffcf4a';x.font=`700 38px "Noto Serif Bengali",sans-serif`;x.fillText('আপনি কই কই খাইছেন?  nasifimtiaz.com/khaichi',56,CH-38);
  return new Promise(r=>c.toBlob(r,'image/png'));
 }
 let blob=null,url=null;
@@ -342,23 +343,29 @@ $('close').addEventListener('click',()=>{$('view').classList.remove('on');(lastB
 $('view').addEventListener('click',e=>{if(e.target.id==='view')$('close').click()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('view').classList.contains('on'))$('close').click()});
 const FN='koi-koi-khaichi.png',BASE='https://nasifimtiaz.com/khaichi/',IAB=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MicroMessenger|Line\//i.test(navigator.userAgent);
+const CAP='আমার খাওয়ার ম্যাপ। আপনি কই কই খাইছেন? নিজেরটা বানান এখানে: nasifimtiaz.com/khaichi';
 const fileOf=()=>new File([blob],FN,{type:'image/png'}),hint=t=>{$('vhint').textContent=t};
+function legacyCopy(){try{const t=document.createElement('textarea');t.value=CAP;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}}
+function copyCap(){try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(CAP).then(()=>true,()=>legacyCopy())}catch(e){}return Promise.resolve(legacyCopy())}
+const PASTE='ক্যাপশন কপি হয়েছে। পোস্ট লেখার ঘরে চেপে ধরে Paste করুন, তাহলে লিংকটাও যাবে।',NOCOPY='ক্যাপশন নিজে থেকে কপি হলো না। ওপরের লেখাটা চেপে ধরে কপি করে পোস্টে দিন।';
 function canFile(){if(IAB)return false;try{return !!(navigator.canShare&&navigator.canShare({files:[fileOf()]}))}catch(e){return false}}
 function dlImg(){if(!url)return;const a=document.createElement('a');a.href=url;a.download=FN;document.body.appendChild(a);a.click();a.remove()}
 async function nativeShare(){try{await navigator.share({files:[fileOf()]});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'fail'}}
-function shareOk(){hint(IAB?'ফেসবুক বা ইনস্টাগ্রামের ভেতরের ব্রাউজারে ছবি সেভ ঠিকমতো হয় না। ছবির ওপর চেপে ধরে সেভ করুন, অথবা ওপরের মেনু থেকে Chrome বা Safari-তে খুলুন।':'ফেসবুক বা ইনস্টাগ্রামে দিন, অথবা ছবি সেভ করে নিজে পোস্ট করুন।')}
+function shareOk(){hint(IAB?'ফেসবুক বা ইনস্টাগ্রামের ভেতরের ব্রাউজারে ছবি সেভ ঠিকমতো হয় না। ছবির ওপর চেপে ধরে সেভ করুন, অথবা ওপরের মেনু থেকে Chrome বা Safari-তে খুলুন।':'ফেসবুক বা ইনস্টাগ্রামে চাপলে লিংকসহ ক্যাপশন কপি হয়ে যাবে। পোস্ট লেখার ঘরে চেপে ধরে Paste করুন।')}
 $('save').addEventListener('click',()=>{dlImg();hint(IAB?'সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।':'ছবিটা ডাউনলোডে চলে যাওয়ার কথা। না গেলে ছবির ওপর চেপে ধরে সেভ করুন।')});
 $('fb').addEventListener('click',async()=>{
  if(!blob)return;
- if(canFile()){const r=await nativeShare();if(r==='ok'){hint('পোস্ট হয়ে গেলে কমেন্টে লিংকটা দিন: nasifimtiaz.com/khaichi');return}if(r==='cancel')return}
+ const cp=copyCap();
+ if(canFile()){const r=await nativeShare();if(r==='ok'){hint((await cp)?PASTE:NOCOPY);return}if(r==='cancel')return}
  const c=encode(),L=BASE+(c?'?k='+c:''),F='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(L);
  const w=window.open(F,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=F;
- hint('ফেসবুকে লিংক শেয়ারের পাতা খুলেছে। লিংক খুললে বন্ধুরা আপনার সাথে মিলিয়ে দেখতে পারবে। নিজের কার্ডটাও দিতে চাইলে ছবি সেভ করে পোস্টে যোগ করুন।');
+ hint('ফেসবুকে লিংক শেয়ারের পাতা খুলেছে, লিংকটা পোস্টের সাথেই যাবে। '+((await cp)?'ক্যাপশনও কপি করা আছে, চাইলে Paste করুন।':''));
 });
 $('ig').addEventListener('click',async()=>{
  if(!blob)return;
- if(canFile()){const r=await nativeShare();if(r==='ok'){hint('স্টোরিতে দিলে লিংক স্টিকারে nasifimtiaz.com/khaichi দিতে পারেন।');return}if(r==='cancel')return}
- dlImg();hint('ইনস্টাগ্রামে ওয়েবসাইট থেকে সরাসরি ছবি পাঠানো যায় না, তাই ছবিটা সেভ করে দিলাম। এবার ইনস্টাগ্রাম খুলে স্টোরি বা পোস্টে গ্যালারি থেকে ছবিটা দিন।'+(IAB?' সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।':''));
+ const cp=copyCap();
+ if(canFile()){const r=await nativeShare();if(r==='ok'){hint(((await cp)?PASTE:NOCOPY)+' স্টোরিতে দিলে লিংক স্টিকারে nasifimtiaz.com/khaichi দিন।');return}if(r==='cancel')return}
+ dlImg();const ok=await cp;hint('ইনস্টাগ্রামে ওয়েবসাইট থেকে সরাসরি ছবি পাঠানো যায় না, তাই ছবিটা সেভ করে দিলাম'+(ok?' আর ক্যাপশন কপি করলাম':'')+'। এবার ইনস্টাগ্রাম খুলে গ্যালারি থেকে ছবিটা দিন'+(ok?', ক্যাপশনে Paste করুন।':'। ওপরের ক্যাপশনটা চেপে ধরে কপি করে নিন।')+(IAB?' ছবি সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।':''));
 });
 
 /* ---------- events ---------- */
