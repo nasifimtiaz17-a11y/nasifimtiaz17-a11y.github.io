@@ -170,7 +170,9 @@ button,input,select{font:inherit;color:inherit}
 #view.on{display:grid;place-items:center}
 #view .in{background:var(--bg);border-radius:16px;padding:14px;max-width:520px;width:100%;display:grid;gap:10px}
 #view img{width:100%;height:auto;border-radius:10px;display:block}
-#view .two{display:flex;gap:8px;flex-wrap:wrap}
+#view .two{display:flex;gap:8px;flex-wrap:wrap}#view .two .btn{flex:1 1 140px}
+.btn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.btn.ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border-color:#c13584;color:#fff}
 #vhint{margin:0;font-size:15px;color:var(--muted)}
 footer{border-top:2px solid var(--line);padding:18px max(4vw,16px) 30px;color:var(--muted);font-size:15px}
 footer div{max-width:1180px;margin:auto;display:grid;gap:6px}
@@ -178,8 +180,8 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:6px}
 <div id="view" role="dialog" aria-modal="true" aria-label="আপনার খাওয়ার কার্ড">
 <div class="in">
 <img id="cardimg" alt="আপনার খাওয়ার কার্ড">
-<p id="vhint">সেভ করে ফেসবুকে দিন। সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।</p>
-<div class="two"><button class="btn" id="share" type="button" hidden>শেয়ার করুন</button><button class="btn" id="save" type="button">ছবি সেভ করুন</button><button class="btn alt" id="close" type="button">বন্ধ করুন</button></div>
+<p id="vhint">ফেসবুক বা ইনস্টাগ্রামে দিন, অথবা ছবি সেভ করে নিজে পোস্ট করুন।</p>
+<div class="two"><button class="btn fb" id="fb" type="button">ফেসবুকে দিন</button><button class="btn ig" id="ig" type="button">ইনস্টাগ্রামে দিন</button></div><div class="two"><button class="btn alt" id="save" type="button">ছবি সেভ করুন</button><button class="btn alt" id="close" type="button">বন্ধ করুন</button></div>
 </div>
 </div>
 
@@ -339,16 +341,24 @@ $('mk2').addEventListener('click',()=>openCard($('mk2')));
 $('close').addEventListener('click',()=>{$('view').classList.remove('on');(lastBtn||$('mk')).focus()});
 $('view').addEventListener('click',e=>{if(e.target.id==='view')$('close').click()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('view').classList.contains('on'))$('close').click()});
-const FN='koi-koi-khaichi.png',STXT='আমার খাওয়ার ম্যাপ। আপনি কই কই খাইছেন? https://nasifimtiaz.com/khaichi/';
-function shareOk(){let ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:[new File([blob],FN,{type:'image/png'})]}))}catch(e){}$('share').hidden=!ok;$('save').classList.toggle('alt',ok)}
-$('save').addEventListener('click',()=>{
- if(!url)return;const a=document.createElement('a');a.href=url;a.download=FN;document.body.appendChild(a);a.click();a.remove();
- $('vhint').textContent='ছবিটা ডাউনলোডে চলে যাওয়ার কথা। না গেলে ছবির ওপর চেপে ধরে সেভ করুন।';
-});
-$('share').addEventListener('click',async()=>{
+const FN='koi-koi-khaichi.png',BASE='https://nasifimtiaz.com/khaichi/',IAB=/FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|MicroMessenger|Line\//i.test(navigator.userAgent);
+const fileOf=()=>new File([blob],FN,{type:'image/png'}),hint=t=>{$('vhint').textContent=t};
+function canFile(){if(IAB)return false;try{return !!(navigator.canShare&&navigator.canShare({files:[fileOf()]}))}catch(e){return false}}
+function dlImg(){if(!url)return;const a=document.createElement('a');a.href=url;a.download=FN;document.body.appendChild(a);a.click();a.remove()}
+async function nativeShare(){try{await navigator.share({files:[fileOf()]});return 'ok'}catch(e){return e&&e.name==='AbortError'?'cancel':'fail'}}
+function shareOk(){hint(IAB?'ফেসবুক বা ইনস্টাগ্রামের ভেতরের ব্রাউজারে ছবি সেভ ঠিকমতো হয় না। ছবির ওপর চেপে ধরে সেভ করুন, অথবা ওপরের মেনু থেকে Chrome বা Safari-তে খুলুন।':'ফেসবুক বা ইনস্টাগ্রামে দিন, অথবা ছবি সেভ করে নিজে পোস্ট করুন।')}
+$('save').addEventListener('click',()=>{dlImg();hint(IAB?'সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।':'ছবিটা ডাউনলোডে চলে যাওয়ার কথা। না গেলে ছবির ওপর চেপে ধরে সেভ করুন।')});
+$('fb').addEventListener('click',async()=>{
  if(!blob)return;
- try{await navigator.share({files:[new File([blob],FN,{type:'image/png'})],title:'কই কই খাইছি',text:STXT})}
- catch(e){if(e&&e.name==='AbortError')return;$('share').hidden=true;$('save').classList.remove('alt');$('vhint').textContent='শেয়ার হলো না। ছবি সেভ করে ফেসবুকে দিন।'}
+ if(canFile()){const r=await nativeShare();if(r==='ok'){hint('পোস্ট হয়ে গেলে কমেন্টে লিংকটা দিন: nasifimtiaz.com/khaichi');return}if(r==='cancel')return}
+ const c=encode(),L=BASE+(c?'?k='+c:''),F='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(L);
+ const w=window.open(F,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=F;
+ hint('ফেসবুকে লিংক শেয়ারের পাতা খুলেছে। লিংক খুললে বন্ধুরা আপনার সাথে মিলিয়ে দেখতে পারবে। নিজের কার্ডটাও দিতে চাইলে ছবি সেভ করে পোস্টে যোগ করুন।');
+});
+$('ig').addEventListener('click',async()=>{
+ if(!blob)return;
+ if(canFile()){const r=await nativeShare();if(r==='ok'){hint('স্টোরিতে দিলে লিংক স্টিকারে nasifimtiaz.com/khaichi দিতে পারেন।');return}if(r==='cancel')return}
+ dlImg();hint('ইনস্টাগ্রামে ওয়েবসাইট থেকে সরাসরি ছবি পাঠানো যায় না, তাই ছবিটা সেভ করে দিলাম। এবার ইনস্টাগ্রাম খুলে স্টোরি বা পোস্টে গ্যালারি থেকে ছবিটা দিন।'+(IAB?' সেভ না হলে ছবির ওপর চেপে ধরে রাখুন।':''));
 });
 
 /* ---------- events ---------- */
@@ -369,6 +379,7 @@ $('map').addEventListener('click',e=>{const p=e.target.closest('path');if(!p)ret
  showGroup(k)});
 
 /* ---------- start ---------- */
+const KH=()=>location.hash.slice(1)||'k-'+(new URLSearchParams(location.search).get('k')||'');
 async function start(d){
  d=d||{};
  if(!d.t){try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l)d={...l,...d}}catch(e){}}
@@ -385,14 +396,14 @@ async function start(d){
  baseOrder=Object.keys(byD).sort((a,b)=>a==='dhaka'?-1:b==='dhaka'?1:a==='chittagong'?-1:b==='chittagong'?1:(byD[b].length-byD[a].length)||rank[a]-rank[b]);
  const ids=new Set(P.map(p=>p.id));
  st.t=new Set((d.t||[]).filter(x=>ids.has(x)));st.home=DN[d.home]?d.home:'';st.v=byD[d.v]?d.v:byD[st.home]?st.home:'dhaka';st.nm=d.nm||'';st.q=d.q||'';st.cat=CN[d.cat]!==undefined?d.cat||'':'';st.only=!!d.only;st.fc=d.fc||'';
- const h=location.hash.slice(1);if(/^k-1-/i.test(h)&&!st.fc)st.fc=h.slice(2);
+ const h=KH();if(/^k-1-/i.test(h)&&!st.fc)st.fc=h.slice(2);
  setOrder();homeHint();fillDsel();
  $('home').value=st.home;$('nm').value=st.nm;$('q').value=st.q;$('only').checked=st.only;$('fc').value=st.fc;
  [...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===st.cat));
  const miss=DIST.filter(([k])=>!byD[k]).map(([,n])=>n);
  $('missing').textContent=miss.length?`তালিকায় এখনো নেই (${bn(miss.length)}টা জেলা): ${miss.join(', ')}। এসব জেলার বিখ্যাত দোকান পরের আপডেটে আসবে।`:'';
  renderList();drawMap();
- if(/^k-1-/i.test(location.hash.slice(1)))setTimeout(()=>$('cres').scrollIntoView({block:'center'}),400);
+ if(/^k-1-/i.test(KH()))setTimeout(()=>$('cres').scrollIntoView({block:'center'}),400);
 }
 start({});
 }
