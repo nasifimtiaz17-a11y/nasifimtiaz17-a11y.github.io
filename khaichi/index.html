@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>কই কই খাইছি</title>
-<meta name="description" content="৬৪ জেলার ৪৫৫টা বিখ্যাত আর পুরোনো খাবারের দোকান। কোথায় কোথায় খেয়েছেন টিক দিন, নিজের খাওয়ার ম্যাপ বানান, বন্ধুর সাথে মিলিয়ে দেখুন।">
+<meta name="description" content="৬৪ জেলার ৪৫৫টা বিখ্যাত আর পুরোনো খাবারের দোকান। কোথায় কোথায় খেয়েছেন টিক দিন, নিজের খাওয়ার ম্যাপ বানান।">
 <link rel="canonical" href="https://nasifimtiaz.com/khaichi/">
 <meta property="og:title" content="কই কই খাইছি?">
-<meta property="og:description" content="৬৪ জেলার ৪৫৫টা বিখ্যাত আর পুরোনো খাবারের দোকান। কোথায় কোথায় খেয়েছেন টিক দিন, নিজের খাওয়ার ম্যাপ বানান, বন্ধুর সাথে মিলিয়ে দেখুন।">
+<meta property="og:description" content="৬৪ জেলার ৪৫৫টা বিখ্যাত আর পুরোনো খাবারের দোকান। কোথায় কোথায় খেয়েছেন টিক দিন, নিজের খাওয়ার ম্যাপ বানান।">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nasifimtiaz.com/khaichi/">
 <meta property="og:image" content="https://nasifimtiaz.com/khaichi/og.jpg">
@@ -66,7 +66,7 @@ button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:auto;padding:20px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:881px){#side{position:sticky;top:12px}}
-@media(max-width:880px){#side{display:contents}.cmp{order:3;margin-top:0}#listsec{order:2}}
+@media(max-width:880px){#side{display:contents}#listsec{order:2}}
 .mapcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
 @media(min-width:881px){.mapcard{grid-template-columns:minmax(0,1fr)}}
 #map{width:100%;height:auto;display:block;max-height:62vh}
@@ -83,12 +83,6 @@ button,input,select{font:inherit;color:inherit}
 .leg i{width:18px;height:12px;border-radius:3px;display:inline-block;border:1px solid var(--ms)}
 .btn{min-height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--red);color:#fff;font:700 18px "Noto Serif Bengali",sans-serif;padding:8px 16px;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink)}
-.cmp{margin-top:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px}
-.cmp h2{font-size:22px}
-.code{font:600 17px/1.3 "Noto Serif Bengali",sans-serif;letter-spacing:.05em;background:var(--bg);border:2px dashed var(--line);border-radius:10px;padding:10px;overflow-wrap:anywhere}
-.cmp input{min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px;width:100%}
-#cres{margin:0;font-size:15px}
-.cmp .two{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 <main class="wrap">
 <aside id="side">
@@ -102,15 +96,6 @@ button,input,select{font:inherit;color:inherit}
 <div class="leg"><span>কম</span><i style="background:var(--m0)"></i><i style="background:#ffd36b"></i><i style="background:#ffa53a"></i><i style="background:#f2641f"></i><i style="background:#c4211b"></i><span>বেশি</span></div>
 <button class="btn" id="mk" type="button">আমার কার্ড বানান</button>
 </div>
-</div>
-<div class="cmp">
-<h2>বন্ধুর সাথে মেলান</h2>
-<p style="margin:0;font-size:15px;color:var(--muted)">লিংক বা কোড বন্ধুকে পাঠান। লিংক খুললে বা বন্ধুর কোড নিচে দিলে দেখাবে কে কোথায় বেশি খেয়েছে।</p>
-<div class="code" id="mycode">কিছু টিক দিলে কোড তৈরি হবে</div>
-<div class="two"><button class="btn" id="cpl" type="button">লিংক কপি করুন</button><button class="btn alt" id="cp" type="button">কোড কপি করুন</button></div>
-<label for="fc" style="font-weight:600;font-size:15px">বন্ধুর কোড</label>
-<input id="fc" placeholder="যেমন: 1-ABCD-EFGH" autocomplete="off">
-<p id="cres" aria-live="polite"></p>
 </div>
 </aside>
 
@@ -139,7 +124,6 @@ button,input,select{font:inherit;color:inherit}
 .tx b{display:block;font-weight:600;font-size:17px;line-height:1.3}
 .tx small{display:block;color:var(--muted);font-size:15px;line-height:1.5}
 .yr{font:700 14px "Noto Serif Bengali",sans-serif;background:var(--band);color:var(--bandink);border-radius:8px;padding:2px 8px;white-space:nowrap}
-.fr{font-size:13px;font-weight:600;color:var(--red);margin-left:6px}
 .gone{display:inline-block;font:600 13px/1.6 "Noto Serif Bengali",sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:middle}
 .none{color:var(--muted);font-size:15px;margin-top:22px}
 #empty{padding:30px 0;color:var(--muted)}
@@ -208,31 +192,16 @@ const DN=Object.fromEntries(DIST);
 const CATS=[['','সব'],['p','প্রিমিয়াম রেস্তোরাঁ'],['f','ফাস্ট ফুড'],['b','বিরিয়ানি-কাচ্চি'],['k','কাবাব-মোগলাই'],['d','দেশি খাবার'],['n','বাংলা চাইনিজ'],['m','মিষ্টি-দই'],['t','চা-নাশতা'],['y','বেকারি'],['c','ক্যাফে']];
 const CN=Object.fromEntries(CATS);
 const FILL=n=>n<=0?null:n===1?'#ffd36b':n<=3?'#ffa53a':n<=6?'#f2641f':'#c4211b';
-const AL='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 let P=[],MAP={},byD={},order=[];
-const st={t:new Set(),home:'',nm:'',q:'',cat:'',only:false,fc:'',v:''};
-let friend=null;
+const st={t:new Set(),home:'',nm:'',q:'',cat:'',only:false,v:''};
 
 /* ---------- saving ---------- */
 const LS='khaichhi-v1';
 function save(){
- const d={t:[...st.t],home:st.home,nm:st.nm,q:st.q,cat:st.cat,only:st.only,fc:st.fc,v:st.v};
+ const d={t:[...st.t],home:st.home,nm:st.nm,q:st.q,cat:st.cat,only:st.only,v:st.v};
  try{localStorage.setItem(LS,JSON.stringify({t:d.t,home:d.home,nm:d.nm,v:st.v}))}catch(e){}
  return d;
-}
-
-/* ---------- codes ---------- */
-function encode(){
- let s='';for(let i=0;i<P.length;i+=5){let v=0;for(let j=0;j<5;j++)if(P[i+j]&&st.t.has(P[i+j].id))v|=1<<j;s+=AL[v]}
- s=s.replace(/2+$/,'');if(!s)return '';
- return '1-'+s.match(/.{1,4}/g).join('-');
-}
-function decode(c){
- c=String(c||'').toUpperCase().replace(/[^0-9A-Z-]/g,'');const m=c.match(/^1-?([2-9A-Z-]+)$/);if(!m)return null;
- const body=m[1].replace(/-/g,''),out=new Set();
- for(let k=0;k<body.length;k++){const v=AL.indexOf(body[k]);if(v<0)return null;for(let j=0;j<5;j++)if(v>>j&1){const p=P[k*5+j];if(p)out.add(p.id)}}
- return out;
 }
 
 /* ---------- stats ---------- */
@@ -254,8 +223,6 @@ function drawMap(){
  for(const k of Object.keys(MAP)){const el=$('m-'+k);if(!el)continue;el.style.fill=FILL(s.per[k]||0)||'var(--m0)';el.classList.toggle('home',k===st.home)}
  $('nTot').textContent=bn(s.n);$('nDist').textContent=bn(s.dn);$('ttl').textContent=s.t;
  $('fav').textContent=s.top?`সবচেয়ে বেশি: ${CN[s.top[0]]} (${bn(s.top[1])}টা)`:'';
- $('mycode').textContent=encode()||'কিছু টিক দিলে কোড তৈরি হবে';
- compare();
 }
 
 /* ---------- list ---------- */
@@ -271,7 +238,7 @@ function renderList(){
   const got=all.filter(p=>st.t.has(p.id)).length;
   const mine=d===st.home;
   return `<section class="grp${mine?' mine':''}" id="g-${d}"><h3>${esc(DN[d])}${mine?'<em>আপনার জেলা</em>':''}<span class="ct">${bn(got)}/${bn(all.length)}</span></h3>`+items.map(p=>{
-   const sub=[p.a,p.f].filter(Boolean).join(' · '),yr=since(p),fr=(p.x?'<span class="gone">এখন নেই</span>':'')+(friend&&friend.has(p.id)?'<span class="fr">বন্ধু গেছে</span>':'');
+   const sub=[p.a,p.f].filter(Boolean).join(' · '),yr=since(p),fr=(p.x?'<span class="gone">এখন নেই</span>':'');
    return `<label class="it"><input type="checkbox" data-id="${p.id}"${st.t.has(p.id)?' checked':''}><span class="box" aria-hidden="true"></span><span class="tx"><b>${esc(p.n)}${fr}</b><small>${esc(sub)}</small></span>${yr?`<span class="yr">${esc(yr)}</span>`:'<span></span>'}</label>`}).join('')+'</section>';
  }).join('');
  $('note').textContent=q?`সব জেলায় খোঁজা হচ্ছে: "${q}"`:st.only?'সব জেলায় আপনার টিক দেওয়া দোকান':'';
@@ -291,17 +258,6 @@ function showGroup(k){if(!byD[k])return;
  st.v=k;$('dsel').value=k;clearFilters();renderList();save();
  $('listsec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 function heads(){for(const d of order){const h=document.querySelector(`#g-${d} h3 .ct`);if(h)h.textContent=bn(byD[d].filter(p=>st.t.has(p.id)).length)+'/'+bn(byD[d].length)}updDsel();endTx()}
-
-/* ---------- compare ---------- */
-function compare(){
- const out=$('cres');if(!st.fc){out.textContent='';if(friend){friend=null;renderList()}return}
- const f=decode(st.fc);if(!f){out.textContent='কোডটা ঠিক মনে হচ্ছে না। আবার দেখে দিন।';return}
- const changed=!friend||friend.size!==f.size||[...f].some(x=>!friend.has(x));friend=f;
- const both=[...f].filter(x=>st.t.has(x)).length,only=P.filter(p=>f.has(p.id)&&!st.t.has(p.id)).slice(0,3).map(p=>p.n);
- const me=st.t.size,fn=f.size;
- out.textContent=`বন্ধু ${bn(fn)}টায়, আপনি ${bn(me)}টায়। দুজনেই গেছেন ${bn(both)}টায়। `+(fn>me?'বন্ধু এগিয়ে!':fn<me?'আপনি এগিয়ে!':'সমান সমান!')+(only.length?` বন্ধু গেছে কিন্তু আপনি যাননি: ${only.join(', ')}।`:'');
- if(changed)renderList();
-}
 
 /* ---------- card ---------- */
 const CW=1080,CH=1350,FT='"Noto Serif Bengali",sans-serif';
@@ -357,7 +313,7 @@ $('fb').addEventListener('click',async()=>{
  if(!blob)return;
  const cp=copyCap();
  if(canFile()){const r=await nativeShare();if(r==='ok'){hint((await cp)?PASTE:NOCOPY);return}if(r==='cancel')return}
- const c=encode(),L=BASE+(c?'?k='+c:''),F='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(L);
+ const F='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(BASE);
  const w=window.open(F,'_blank');if(w){try{w.opener=null}catch(e){}}else location.href=F;
  hint('ফেসবুকে লিংক শেয়ারের পাতা খুলেছে, লিংকটা পোস্টের সাথেই যাবে। '+((await cp)?'ক্যাপশনও কপি করা আছে, চাইলে Paste করুন।':''));
 });
@@ -378,15 +334,11 @@ $('dsel').addEventListener('change',e=>{st.v=e.target.value;clearFilters();rende
 $('other').addEventListener('click',()=>{$('listsec').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(()=>{$('dsel').focus();try{$('dsel').showPicker()}catch(e){}},400)});
 $('hhgo').addEventListener('click',()=>showGroup(st.home));
 $('nm').addEventListener('input',e=>{st.nm=e.target.value;save()});
-$('fc').addEventListener('input',e=>{st.fc=e.target.value.trim();save();compare()});
-$('cpl').addEventListener('click',async()=>{const c=encode();if(!c)return;const L='https://nasifimtiaz.com/khaichi/#k-'+c;try{await navigator.clipboard.writeText('আমি কই কই খাইছি, মিলিয়ে দেখো: '+L);$('cpl').textContent='কপি হয়েছে'}catch(e){prompt('লিংকটা কপি করুন',L)}setTimeout(()=>$('cpl').textContent='লিংক কপি করুন',2500)});
-$('cp').addEventListener('click',async()=>{const c=encode();if(!c)return;try{await navigator.clipboard.writeText(c);$('cp').textContent='কপি হয়েছে'}catch(e){const r=document.createRange();r.selectNodeContents($('mycode'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('cp').textContent='কোডটা সিলেক্ট করা আছে, কপি করুন'}setTimeout(()=>$('cp').textContent='কোড কপি করুন',2500)});
 $('map').addEventListener('click',e=>{const p=e.target.closest('path');if(!p)return;const k=p.id.slice(2);
- if(!byD[k]){$('cres').textContent='';$('missing').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(!byD[k]){$('missing').scrollIntoView({behavior:'smooth',block:'center'});return}
  showGroup(k)});
 
 /* ---------- start ---------- */
-const KH=()=>location.hash.slice(1)||'k-'+(new URLSearchParams(location.search).get('k')||'');
 async function start(d){
  d=d||{};
  if(!d.t){try{const l=JSON.parse(localStorage.getItem(LS)||'null');if(l)d={...l,...d}}catch(e){}}
@@ -402,15 +354,13 @@ async function start(d){
  const rank=Object.fromEntries(DIST.map(([k],i)=>[k,i]));
  baseOrder=Object.keys(byD).sort((a,b)=>a==='dhaka'?-1:b==='dhaka'?1:a==='chittagong'?-1:b==='chittagong'?1:(byD[b].length-byD[a].length)||rank[a]-rank[b]);
  const ids=new Set(P.map(p=>p.id));
- st.t=new Set((d.t||[]).filter(x=>ids.has(x)));st.home=DN[d.home]?d.home:'';st.v=byD[d.v]?d.v:byD[st.home]?st.home:'dhaka';st.nm=d.nm||'';st.q=d.q||'';st.cat=CN[d.cat]!==undefined?d.cat||'':'';st.only=!!d.only;st.fc=d.fc||'';
- const h=KH();if(/^k-1-/i.test(h)&&!st.fc)st.fc=h.slice(2);
+ st.t=new Set((d.t||[]).filter(x=>ids.has(x)));st.home=DN[d.home]?d.home:'';st.v=byD[d.v]?d.v:byD[st.home]?st.home:'dhaka';st.nm=d.nm||'';st.q=d.q||'';st.cat=CN[d.cat]!==undefined?d.cat||'':'';st.only=!!d.only;
  setOrder();homeHint();fillDsel();
- $('home').value=st.home;$('nm').value=st.nm;$('q').value=st.q;$('only').checked=st.only;$('fc').value=st.fc;
+ $('home').value=st.home;$('nm').value=st.nm;$('q').value=st.q;$('only').checked=st.only;
  [...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===st.cat));
  const miss=DIST.filter(([k])=>!byD[k]).map(([,n])=>n);
  $('missing').textContent=miss.length?`তালিকায় এখনো নেই (${bn(miss.length)}টা জেলা): ${miss.join(', ')}। এসব জেলার বিখ্যাত দোকান পরের আপডেটে আসবে।`:'';
  renderList();drawMap();
- if(/^k-1-/i.test(KH()))setTimeout(()=>$('cres').scrollIntoView({block:'center'}),400);
 }
 start({});
 }
