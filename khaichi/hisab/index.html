@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>কই কই খাইছি: হিসাব</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:'Noto Serif Bengali';font-weight:100 900;font-display:swap;src:url(../fonts/noto-serif-bengali-bengali.woff2) format('woff2');unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+@font-face{font-family:'Noto Serif Bengali';font-weight:100 900;font-display:swap;src:url(../fonts/noto-serif-bengali-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15100a);--ink:light-dark(#1d1206,#f6ecd9);--mut:light-dark(#6b5a45,#bba98e);--card:light-dark(#fff7e3,#211810);--line:light-dark(#ecdcb4,#43321c);--bar:light-dark(#d62b1f,#ee5a43);--band:light-dark(#f6b81f,#2a1d0c);--bi:light-dark(#1d1206,#ffcf4a)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Serif Bengali",system-ui,sans-serif}
+header{background:var(--band);color:var(--bi);padding:18px 16px}.w{max-width:860px;margin:auto}
+h1{font-size:28px;line-height:1.3;margin:0}header p{margin:2px 0 0;font-size:15px}
+main{padding:20px 16px 48px}h2{font-size:20px;margin:28px 0 10px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile b{display:block;font-size:clamp(28px,8vw,42px);line-height:1.2}.tile span{font-size:15px;color:var(--mut);display:block;line-height:1.4}
+#chart{position:relative}svg{display:block;width:100%;height:220px;overflow:visible}svg text{fill:var(--mut);font-size:13px}
+#tip{position:absolute;top:0;background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:8px;font-size:14px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-size:15px}th{color:var(--mut);font-weight:600}th:first-child,td:first-child{text-align:left;white-space:nowrap}
+button,input{font:inherit;min-height:46px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:6px 14px}button{cursor:pointer;font-weight:700}
+form{display:grid;gap:10px;max-width:420px}.note{color:var(--mut);font-size:15px}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--bar);outline-offset:2px}
+</style></head><body>
+<header><div class="w"><h1>কই কই খাইছি: হিসাব</h1><p id="sub">কতজন ঢুকল, টিক দিল, কার্ড বানাল</p></div></header>
+<main class="w">
+<form id="f" hidden><label for="k">গোপন কোড</label><input id="k" type="password" autocomplete="current-password"><button>দেখুন</button></form>
+<p id="msg" role="status"></p>
+<div id="d" hidden>
+<h2 style="margin-top:0">আজ</h2><div class="tiles" id="t1"></div>
+<h2>শুরু থেকে মোট</h2><div class="tiles" id="t2"></div>
+<h2>শেষ ১৪ দিনে রোজ কতজন ঢুকেছে</h2><div id="chart"><svg role="img" aria-label="শেষ ১৪ দিনের দৈনিক ভিজিটর, সংখ্যাগুলো নিচের ছকে আছে"></svg><div id="tip" hidden></div></div>
+<h2>দিন ধরে</h2><div class="sc"><table><thead><tr><th>তারিখ</th><th>ঢুকেছে</th><th>নতুন</th><th>পাতা খুলেছে</th><th>টিক</th><th>কার্ড</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">এক ব্রাউজার এক দিনে একবারই "ঢুকেছে" হিসেবে গোনা হয়। "পাতা খুলেছে" মানে মোট কতবার খোলা হয়েছে। একই মানুষ ফোন আর পিসি দুটোতে ঢুকলে দুজন ধরা হবে, তাই সংখ্যাগুলো কাছাকাছি, একদম নিখুঁত নয়। এই ব্রাউজার থেকে আপনার নিজের ঢোকা আর গোনা হচ্ছে না।</p>
+<button id="re" type="button">আবার দেখুন</button></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),bn=s=>String(s).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]),KS='khaichhi-key',CK='khaichhi-c';
+const M=['জানু','ফেব','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্ট','অক্টো','নভে','ডিসে'],dt=s=>bn(+s.slice(8))+' '+M[s.slice(5,7)-1];
+const back=(d,n)=>new Date(Date.parse(d+'T00:00Z')-n*864e5).toISOString().slice(0,10);
+let key='';try{key=localStorage.getItem(KS)||''}catch(e){}
+if(location.hash.length>10){key=location.hash.slice(1);history.replaceState(null,'',location.pathname)}
+function ask(m){$('d').hidden=true;$('f').hidden=false;$('msg').textContent=m||''}
+async function load(){
+ if(!key)return ask('');$('msg').textContent='আসছে…';let r,j;
+ try{r=await fetch('../count.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});j=await r.json()}catch(e){$('msg').textContent='হিসাব আনা গেল না। একটু পরে আবার চেষ্টা করুন।';return}
+ if(r.status===403){try{localStorage.removeItem(KS)}catch(e){}return ask('কোডটা মিলছে না।')}
+ if(!r.ok){$('msg').textContent='সার্ভারে সমস্যা হয়েছে ('+j.error+')।';return}
+ try{localStorage.setItem(KS,key);localStorage.setItem(CK,JSON.stringify({...JSON.parse(localStorage.getItem(CK)||'{}'),me:1}))}catch(e){}
+ $('f').hidden=true;$('msg').textContent='';$('d').hidden=false;show(j)}
+function tiles(el,a){el.innerHTML=a.map(([n,l])=>`<div class="tile"><b>${bn(n)}</b><span>${l}</span></div>`).join('')}
+function show(j){
+ const D=j.days,g=(d,k)=>(D[d]&&D[d][k])||0,sum=k=>Object.keys(D).reduce((a,d)=>a+g(d,k),0),T=j.today;
+ $('sub').textContent=(j.since?dt(j.since)+' থেকে গোনা হচ্ছে। ':'এখনো কেউ ঢোকেনি। ')+'সবশেষ দেখা: '+bn(j.time);
+ tiles($('t1'),[[g(T,'day'),'জন ঢুকেছে'],[g(T,'tick'),'জন প্রথম টিক দিয়েছে'],[g(T,'card'),'জন প্রথম কার্ড বানিয়েছে']]);
+ tiles($('t2'),[[sum('new'),'জন ঢুকেছে'],[sum('tick'),'জন টিক দিয়েছে'],[sum('card'),'জন কার্ড বানিয়েছে']]);
+ const ds=[...Array(14)].map((_,i)=>back(T,13-i)),v=ds.map(d=>g(d,'day')),mx=Math.max(...v,4),svg=$('chart').firstElementChild,W=svg.clientWidth||600,H=220,b=24,t=26,s=W/14,bw=Math.min(24,s-4),pk=v.lastIndexOf(Math.max(...v));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<line x1="0" x2="${W}" y1="${H-b}" y2="${H-b}" stroke="var(--line)"/>`+ds.map((d,i)=>{const h=v[i]/mx*(H-b-t),x=i*s+(s-bw)/2,y=H-b,r=Math.min(4,h);
+  return (h?`<path fill="var(--bar)" d="M${x} ${y}v${r-h}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z"/>`:'')+(v[i]&&(i===pk||i===13)?`<text x="${x+bw/2}" y="${y-h-6}" text-anchor="middle">${bn(v[i])}</text>`:'')+(i%4===1?`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle">${dt(d)}</text>`:'')+`<rect x="${i*s}" y="0" width="${s}" height="${H}" fill="transparent" data-i="${i}"/>`}).join('');
+ const tip=$('tip');svg.onpointermove=svg.onpointerdown=e=>{const i=e.target.dataset.i;if(i===undefined)return;tip.hidden=false;tip.textContent=dt(ds[i])+': '+bn(v[i])+' জন';tip.style.left=Math.max(60,Math.min(W-60,(+i+.5)*s))+'px'};svg.onpointerleave=()=>tip.hidden=true;
+ $('tb').innerHTML=Object.keys(D).sort().reverse().map(d=>`<tr><td>${dt(d)}</td>${['day','new','open','tick','card'].map(k=>`<td>${bn(g(d,k))}</td>`).join('')}</tr>`).join('')||'<tr><td colspan="6">এখনো কিছু গোনা হয়নি</td></tr>';
+}
+$('f').addEventListener('submit',e=>{e.preventDefault();key=$('k').value.trim();load()});$('re').addEventListener('click',load);load();
+</script></body></html>

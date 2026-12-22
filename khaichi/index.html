@@ -172,7 +172,7 @@ footer div{max-width:1180px;margin:auto;display:grid;gap:6px}
 
 <footer><div>
 <span>তালিকাটা পত্রিকা আর ফুড ব্লগের প্রতিবেদন থেকে বানানো, তাই এখানে "সেরা" বলা হয়নি, শুধু বিখ্যাত আর পুরোনো। কোনো দোকান বন্ধ হয়ে গেলে বা নাম ভুল থাকলে জানাবেন।</span>
-<span>বানিয়েছেন <a href="/" style="color:inherit">নাসিফ ইমতিয়াজ</a>। জেলার ম্যাপ: manchitro (MIT লাইসেন্স)। আপনার টিক শুধু আপনার ব্রাউজারেই থাকে।</span>
+<span>বানিয়েছেন <a href="/" style="color:inherit">নাসিফ ইমতিয়াজ</a>। জেলার ম্যাপ: manchitro (MIT লাইসেন্স)। আপনার টিক শুধু আপনার ব্রাউজারেই থাকে। কতজন এলেন, টিক দিলেন আর কার্ড বানালেন, শুধু সেই সংখ্যাটা গোনা হয়।</span>
 </div></footer>
 
 <script>
@@ -203,6 +203,20 @@ function save(){
  try{localStorage.setItem(LS,JSON.stringify({t:d.t,home:d.home,nm:d.nm,v:st.v}))}catch(e){}
  return d;
 }
+
+/* ---------- anonymous counts (numbers only) ---------- */
+const CK='khaichhi-c';
+function seen(){try{return JSON.parse(localStorage.getItem(CK)||'{}')||{}}catch(e){return {}}}
+function count(ev,mark){
+ if(seen().me)return;
+ fetch('count.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({e:ev})})
+  .then(r=>{if(r.ok&&mark)try{localStorage.setItem(CK,JSON.stringify({...seen(),...mark}))}catch(e){}}).catch(()=>{});
+}
+const once={};
+function countOnce(k){if(once[k]||seen()[k])return;once[k]=1;count([k],{[k]:1})}
+function countOpen(){const c=seen(),d=new Date(Date.now()+216e5).toISOString().slice(0,10),ev=['open'],m={};
+ if(c.day!==d){ev.push('day');m.day=d}if(!c.new){ev.push('new');m.new=1}
+ if(st.t.size&&!c.tick){ev.push('tick');m.tick=1;once.tick=1}count(ev,m)}
 
 /* ---------- stats ---------- */
 function stats(set){
@@ -290,7 +304,7 @@ let blob=null,url=null;
 let lastBtn=null;
 async function openCard(btn){
  lastBtn=btn;const lab=btn.textContent;btn.disabled=true;btn.textContent='কার্ড বানানো হচ্ছে…';
- try{blob=await makeCard();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('cardimg').src=url;shareOk();$('view').classList.add('on');$('close').focus()}catch(e){console.warn(e)}
+ try{blob=await makeCard();if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$('cardimg').src=url;shareOk();$('view').classList.add('on');if(st.t.size)countOnce('card');$('close').focus()}catch(e){console.warn(e)}
  btn.disabled=false;btn.textContent=lab;
 }
 $('mk').addEventListener('click',()=>openCard($('mk')));
@@ -325,7 +339,7 @@ $('ig').addEventListener('click',async()=>{
 });
 
 /* ---------- events ---------- */
-$('list').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;e.target.checked?st.t.add(id):st.t.delete(id);save();drawMap();heads();if(st.only)renderList()});
+$('list').addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.id;if(!id)return;e.target.checked?st.t.add(id):st.t.delete(id);if(e.target.checked)countOnce('tick');save();drawMap();heads();if(st.only)renderList()});
 let qt=0;$('q').addEventListener('input',e=>{st.q=e.target.value;clearTimeout(qt);qt=setTimeout(()=>{renderList();save()},120)});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.cat=b.dataset.c;[...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));renderList();save()});
 $('only').addEventListener('change',e=>{st.only=e.target.checked;renderList();save()});
@@ -360,7 +374,7 @@ async function start(d){
  [...$('cats').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===st.cat));
  const miss=DIST.filter(([k])=>!byD[k]).map(([,n])=>n);
  $('missing').textContent=miss.length?`তালিকায় এখনো নেই (${bn(miss.length)}টা জেলা): ${miss.join(', ')}। এসব জেলার বিখ্যাত দোকান পরের আপডেটে আসবে।`:'';
- renderList();drawMap();
+ renderList();drawMap();countOpen();
 }
 start({});
 }
