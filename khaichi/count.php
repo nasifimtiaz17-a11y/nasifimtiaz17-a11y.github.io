@@ -1,5 +1,5 @@
 <?php
-// Anonymous daily counts for /khaichi/. Stores numbers only: no names, no IPs, no list of places.
+// Anonymous daily counts for /khaichi/ and the home page. Stores numbers only: no names, no IPs, no list of places.
 // The data file lives next to public_html, not inside it, so a new deployment never touches it.
 declare(strict_types=1);
 const KEY_HASH = 'e458195ea48fa5ecc5d0ed6970b6b01d30bff11b9033a68a5f0a1470c1ede40f'; // sha256 of a long random key; the key itself is not in this repository
@@ -18,7 +18,7 @@ $in = json_decode((string) file_get_contents('php://input', false, null, 0, 2000
 if (!is_array($in)) done(400, ['error' => 'body']);
 
 $dir = dirname(rtrim((string) $_SERVER['DOCUMENT_ROOT'], '/')) . '/khaichi-data';
-$file = "$dir/counts.json";
+$file = "$dir/" . (($in['s'] ?? '') === 'home' ? 'home.json' : 'counts.json');
 if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) done(500, ['error' => 'storage']);
 
 $load = function () use ($file): array {

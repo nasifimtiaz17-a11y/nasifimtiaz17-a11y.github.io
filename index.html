@@ -1101,5 +1101,16 @@ window.__ride = {bell: () => ({label: snd.textContent, state: ac ? ac.state : 'n
 }
 </script>
 <script src="js/night.js?v=5"></script>
+<script>
+/* anonymous visit count: numbers only, shown at /khaichi/hisab/ */
+(()=>{
+  const K='home-c', get=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
+  if(get('khaichhi-c').me) return;                       // the owner's own browser
+  const c=get(K), d=new Date(Date.now()+216e5).toISOString().slice(0,10), e=['open'];   // day in Dhaka
+  if(c.day!==d) e.push('day'); if(!c.new) e.push('new');
+  fetch('/khaichi/count.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({s:'home',e})})
+    .then(r=>{if(r.ok)try{localStorage.setItem(K,JSON.stringify({day:d,new:1}))}catch(x){}}).catch(()=>{});
+})();
+</script>
 </body>
 </html>
