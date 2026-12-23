@@ -209,7 +209,7 @@ const EXT = new Image(), INT = new Image();
 let ES = 1, IS = 1, EXTG = null, INTG = null;
 // the room on film: a seamless loop of him at work takes the painting's place as soon as it can play
 // (same framing as the painting, so every light, particle and label stays where it belongs)
-const VID = document.createElement('video'), ROOM_FILM = 'intro/room.mp4?v=1';
+const VID = document.createElement('video'), ROOM_FILM = 'intro/room.mp4?v=2';
 let VS = 1, film = false;
 function setupFilm() {
   const save = navigator.connection && navigator.connection.saveData;
@@ -693,7 +693,7 @@ window.__night = {
 async function loadImg(im, url) { const b = await (await fetch(url)).blob(); im.src = URL.createObjectURL(b); await im.decode().catch(() => {}); }
 async function start() {
   const [scene] = await Promise.all([
-    fetch('intro/scene.json?v=2').then(r => r.json()), loadImg(EXT, 'intro/night.webp?v=2'), loadImg(INT, 'intro/room.webp'),
+    fetch('intro/scene.json?v=2').then(r => r.json()), loadImg(EXT, 'intro/night.webp?v=3'), loadImg(INT, 'intro/room.webp?v=2'),
     document.fonts ? document.fonts.load('italic 400 40px "Instrument Serif"', 'telling stories').catch(() => {}) : 0,
     document.fonts ? document.fonts.load('500 26px "IBM Plex Mono"', 'Brand Strategy').catch(() => {}) : 0
   ]);

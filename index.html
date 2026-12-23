@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://nasifimtiaz.com/media/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="intro/night.webp?v=2" as="image" type="image/webp">
+<link rel="preload" href="intro/night.webp?v=3" as="image" type="image/webp">
 <style>
 /* PROTOTYPE — the night-window intro is the live site's, unchanged (js/night.js).
    After it, the site becomes a rickshaw ride down a night street: scroll pedals the rickshaw,
@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 ::selection{background:var(--red);color:#fff}
 :focus-visible{outline:2px solid var(--amb);outline-offset:4px}
 .disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.004em;margin:0}
-.stone,.st .w>span{-webkit-mask:url(img/stone_a.png) center/cover;mask:url(img/stone_a.png) center/cover}
+.stone,.st .w>span{-webkit-mask:url(img/stone_a.webp) center/cover;mask:url(img/stone_a.webp) center/cover}
 .st{font-style:normal}
 .red{color:var(--red)}.amb{color:var(--amb)}
 .serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400}
@@ -136,7 +136,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 <main>
 <style>
 #night{position:relative;height:540vh;background:#0A0A09}
-#night .n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1324 url(intro/night.webp?v=2) 50% 50%/cover no-repeat}
+#night .n-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d1324 url(intro/night.webp?v=3) 50% 50%/cover no-repeat}
 #night.n-ready .n-stage{background:#0A0A09}
 #night canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none}
 #night .n-hint{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;font:500 clamp(14px,.5vw + 12px,16px) 'IBM Plex Mono',monospace;letter-spacing:.16em;white-space:nowrap;text-transform:lowercase;color:#e9e6e0;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7);transition:opacity .3s}
@@ -513,8 +513,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 @media (max-width:900px){.cgrid,.cc,.callout{grid-template-columns:minmax(0,1fr)}.cimgs{position:static;grid-template-columns:1fr 1fr}.counters{grid-template-columns:repeat(2,minmax(0,1fr))}.counters div:nth-child(3){border-left:0;padding-left:0}.counters div{padding-bottom:24px}}
 @media (max-width:600px){.r{grid-template-columns:minmax(0,1fr);gap:6px}.gal3{grid-template-columns:minmax(0,1fr)}.counters b{font-size:48px}}
 </style>
-<div class="modal" id="player" role="dialog" aria-modal="true" aria-label="Robi film" data-lenis-prevent><span class="mcap">Featured film · Eito Robi</span><button class="x" id="closeFilm" aria-label="Close film">×</button><video id="film" controls playsinline preload="none" poster="media/film.jpg"><source src="media/film.mp4" type="video/mp4"></video></div>
-<div class="modal" id="songp" role="dialog" aria-modal="true" aria-label="Song" data-lenis-prevent><span class="mcap">New song · Lyric &amp; tune: Nasif Imtiaz</span><button class="x" id="closeSong" aria-label="Close song">×</button><video id="song" controls playsinline preload="none" poster="ride/song.jpg"><source src="ride/song.mp4" type="video/mp4"></video></div>
+<div class="modal" id="player" role="dialog" aria-modal="true" aria-label="Robi film" data-lenis-prevent><span class="mcap">Featured film · Eito Robi</span><button class="x" id="closeFilm" aria-label="Close film">×</button><video id="film" controls playsinline preload="none" data-poster="media/film.jpg"><source src="media/film.mp4" type="video/mp4"></video></div>
+<div class="modal" id="songp" role="dialog" aria-modal="true" aria-label="Song" data-lenis-prevent><span class="mcap">New song · Lyric &amp; tune: Nasif Imtiaz</span><button class="x" id="closeSong" aria-label="Close song">×</button><video id="song" controls playsinline preload="none" data-poster="ride/song.jpg"><source src="ride/song.mp4" type="video/mp4"></video></div>
 <div class="modal" id="lb" role="dialog" aria-modal="true" aria-label="Image" data-lenis-prevent><button class="x" id="closeLb" aria-label="Close image">×</button><img alt=""></div>
 <div id="case" role="dialog" aria-modal="true" aria-label="Case study" data-lenis-prevent><div class="cbar"><p class="eyebrow" id="cbarT">Case</p><button class="close" id="closeCase">Close <i>×</i></button></div><div class="cbody" id="cbody"></div></div>
 
@@ -775,7 +775,11 @@ const stones = MOM.map(m => { const el = document.createElement('div'); el.class
 /* ---------- the rickshaw (27 frames of the pedalling loop) ---------- */
 const rk = $('#rk'), rctx = rk.getContext('2d'), rsh = $('#rsh');
 const NF = 27, frames = {r: [], m: []}; let fset = 'r', lastF = -1, needDraw = true;
-function loadSet(set){ if (frames[set].length) return; for (let i = 0; i < NF; i++){ const im = new Image(); im.src = `ride/${set}${String(i).padStart(2, '0')}.webp`; im.decode().then(() => { im.ok = true; needDraw = true; }).catch(() => {}); frames[set].push(im); } }
+// the intro goes first: the pedalling frames (3 MB) wait until it is up, so they do not compete for the line
+let goFrames = false;
+function introUp(){ if (goFrames) return; goFrames = true; loadSet(fset); document.querySelectorAll('video[data-poster]').forEach(v => { v.poster = v.dataset.poster; }); }
+document.addEventListener('night:ready', introUp, {once: true}); setTimeout(introUp, 4500);
+function loadSet(set){ if (!goFrames || frames[set].length) return; for (let i = 0; i < NF; i++){ const im = new Image(); im.src = `ride/${set}${String(i).padStart(2, '0')}.webp`; im.decode().then(() => { im.ok = true; needDraw = true; }).catch(() => {}); frames[set].push(im); } }
 function drawRk(i){
   const fs = frames[fset]; let im = fs[i];
   if (!im || !im.ok){ for (let d = 1; d < NF; d++){ const j = fs[(i + d) % NF]; if (j && j.ok){ im = j; break; } } }
@@ -1100,7 +1104,7 @@ layout(); onScroll(); route();
 window.__ride = {bell: () => ({label: snd.textContent, state: ac ? ac.state : 'none', fetched: !!BELL.raw || !!BELL.buf, buf: BELL.buf ? +BELL.buf.duration.toFixed(2) : 0, on: BELL.on, log: BELL.log}), layout, info: () => ({vw, vh, s, ty, total: Math.round(total), lead, kf: KF.filter((_, i) => i % 2 === 0).map(k => [Math.round(k.u), SHOTS[k.si].kind[0] + ':' + (SHOTS[k.si].ids || [SHOTS[k.si].ch]).join(), +k.S.toFixed(2)]), shot: shotI, arr: +ARRIVE.p.toFixed(2), S: +cam.S.toFixed(3), rk: Math.round(cam.rk), frame: lastF, set: fset})};
 }
 </script>
-<script src="js/night.js?v=5"></script>
+<script src="js/night.js?v=6"></script>
 <script>
 /* anonymous visit count: numbers only, shown at /khaichi/hisab/ */
 (()=>{
